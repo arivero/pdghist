@@ -67,6 +67,7 @@ scripts/
   scrape_reviews.py    Electroweak review PDFs -> data/<year>/electroweak.yaml
   build_site.py        all YAML          -> docs/data.json
   pole_covariance.py   W/Z pole-angle comparison for 2025 and 2026
+  lepton_weak_ratio.py lepton/electroweak ratios by edition and W-mass inversions
 tests/                 pytest checks of the diagnostics + a node render smoke test
 docs/                  the GitHub Pages site (index.html, app.js, style.css, data.json)
 ```
@@ -176,6 +177,85 @@ Run `python3 scripts/pole_covariance.py` to reproduce the comparison from the di
 For the four marginal uncertainties let $u_i=|\partial_i S|\sigma_i$. In the linear approximation a correlation matrix is a Gram matrix of unit vectors, so the possible standard errors are the lengths of sums of four vectors of lengths $u_i$. Their maximum is $\sum u_i$ and their minimum is $\max(0,2\max u_i-\sum u_i)$. For the 2026 edition the offset from the de Vries value $0.22310132$ spans 0.98–2.33 standard errors on those assumptions. A statistic for the change *between* editions additionally needs their shared covariance.
 
 The 2025 W record contains numeric $80.377\pm0.012$ GeV and display text $80.3692\pm0.0133$ GeV. The display agrees with the printed world average; the yearly mass-width file rounds it to 80.369 GeV. The script uses the same display convention for all four inputs and preserves the underlying source records. [2025 listing](https://pdg.lbl.gov/2025/listings/rpp2025-list-w-boson.pdf#page=1) · [2026 listing](https://pdg.lbl.gov/2026/listings/rpp2026-list-w-boson.pdf#page=1) · [Calculation](https://github.com/arivero/pdghist/issues/3#issuecomment-7192852130)
+
+## Two lepton–electroweak equalities imply different W masses
+
+Define $A_\ell=(m_e+m_\mu+m_\tau)/6$, $B=\sqrt{M_Z^2-M_W^2}$ and
+$v_F=(\sqrt{2}G_F)^{-1/2}$. The 2026 inputs give $A_\ell=313.84990$ MeV,
+$B=43.09410$ GeV and $v_F=246.219672(63)$ GeV. The proposed comparisons
+$m_\tau\simeq\alpha(0)v_F$ and $A_\ell\simeq\alpha(0) B$ can be tested
+together through the quotient of their normalized sides.
+
+$$R=\frac{m_\tau/(\alpha v_F)}{A_\ell/(\alpha B)}
+    =\frac{6m_\tau}{m_e+m_\mu+m_\tau}\frac{B}{v_F}.$$
+
+The explicit $\alpha$ cancels. In 2026 the two factors
+$m_\tau/(\alpha v_F)=0.98896801$ and $\alpha B/A_\ell=1.00198492$
+give $R=0.99093103$. Exact $R=1$ allows both original comparisons to
+share a common multiplicative offset. Exact $A_\ell=\alpha B$ fixes one
+of them separately. Neither test assumes the Koide sum rule.
+[PDG physical constants](https://pdg.lbl.gov/2026/reviews/rpp2026-rev-phys-constants.pdf) ·
+[PDG tau listing](https://pdg.lbl.gov/2026/listings/rpp2026-list-tau.pdf) ·
+[2026 edition records](data/2026/summary.yaml)
+
+| Ratio and W/Z mass convention, 2026 | Value | Independent standard error | Sharp standard-error range | Smallest $\lvert1-\mathrm{ratio}\rvert/\sigma$ |
+|---|---:|---:|---:|---:|
+| $R$, listed Breit–Wigner masses | 0.99093103 | 0.00034423 | 0.00022978–0.00043058 | 21.06 |
+| $R$, converted pole masses | 0.99049165 | 0.00034909 | 0.00016979–0.00049087 | 19.37 |
+| $\alpha(0) B/A_\ell$, listed | 1.00198492 | 0.00035134 | 0.00018757–0.00048015 | 4.13 |
+| $\alpha(0) B/A_\ell$, pole | 1.00154064 | 0.00035621 | 0.00012693–0.00054109 | 2.85 |
+
+Each row uses the marginal errors on the three lepton masses, the two boson
+masses and the relevant constant. Pole rows also propagate both listed widths
+through the conversion above. The same tau measurement enters the numerator
+and denominator of $R$, with log derivative
+$(m_e+m_\mu)/(m_\tau\sum m_\ell)$. For signed derivatives times marginal
+errors, the vector-length construction above gives the sharp first-order
+range over all correlations. The reported distances measure precision for
+these specified equalities. A global discovery probability would require a
+model for how candidate relations were selected.
+[W listing](https://pdg.lbl.gov/2026/listings/rpp2026-list-w-boson.pdf) ·
+[Z listing](https://pdg.lbl.gov/2026/listings/rpp2026-list-z-boson.pdf)
+
+**Inverting the equalities.** With listed masses set
+$M_W^*=\sqrt{M_Z^2-B_*^2}$. The two choices of $B_*$ place $M_W^*$ on
+opposite sides of the measured $80.3625(77)$ GeV.
+
+| Equality | $B_*$ | 2026 implied $M_W^*$ (GeV) | Measured minus implied (MeV) | Residual standard error (MeV), independent [min, max] |
+|---|---|---:|---:|---:|
+| $R=1$ | $v_F A_\ell/m_\tau$ | 80.149757 | +212.743 | 8.029 [5.351, 10.049] |
+| $A_\ell=\alpha(0) B$ | $A_\ell/\alpha(0)$ | 80.408220 | −45.720 | 8.102 [4.332, 11.068] |
+
+The second row reproduces the $5.6$ independent-error discrepancy in §5.4
+of *Testing the Pion-Normalized Inverse Down-Quark Koide Relation*. Using
+the 2026 $M_Z=91.1879(20)$ GeV throughout gives $5.64$. The manuscript
+used $91.1880(20)$ GeV, the 2024–2025 display value. The extremal correlations
+give a range of 4.13–10.55 standard errors for this W residual. The first
+row gives 21.17–39.76. These are linear propagated distances. The CMS
+measurement below also enters the 2026 world average.
+[2025 records](data/2025/summary.yaml) · [2026 records](data/2026/summary.yaml)
+
+**Later measurement check.** Freezing *all* non-W inputs at their 2023
+values gives $M_W^*=80.149366$ GeV for $R=1$ and $80.408735$ GeV for
+$A_\ell=\alpha B$. CMS subsequently announced $80.3602(99)$ GeV in
+September 2024. The observed-minus-implied residuals are +210.834 and
+−48.535 MeV, respectively. Their largest allowed first-order standard errors
+are 12.385 and 13.747 MeV, giving minimum distances of 17.02 and 3.53.
+This retrospective check holds out the W measurement. The choice of
+hypotheses was made with later data available.
+[2023 constants](https://pdg.lbl.gov/2023/reviews/rpp2023-rev-phys-constants.pdf) ·
+[2023 records](data/2023/summary.yaml) · [CMS measurement](https://doi.org/10.1038/s41586-026-10168-5)
+
+Run `python3 scripts/lepton_weak_ratio.py` for all 33 editions with the five
+printed masses (1988–2026), at fixed 2026 $G_F$ and $\alpha(0)$. Before 2007
+the tau errors are asymmetric, so the script reports central values only.
+In listed masses $R$ runs from 1.02259 in 1988 to 0.98852 in 2000, then
+0.99065 in 2024–2025 and 0.99093 in 2026. $\alpha B/A_\ell$ was 0.99949
+in 2000 and 1.00170 in 2024–2025. Successive editions reuse measurements.
+The sequence describes changes in estimates at fixed definitions, and a combined
+significance would require their joint covariance. Testing scale dependence
+requires a matched definition of the running lepton and electroweak
+parameters, including electroweak thresholds.
 
 ## Edition-to-edition changes and their covariance
 

@@ -21,6 +21,13 @@ def display_measurement(record):
     return value, upper
 
 
+def uncertainty_envelope(contributions):
+    """Independent, minimum and maximum linear errors for given marginals."""
+    lengths = [abs(c) for c in contributions]
+    largest = sum(lengths)
+    return hypot(*lengths), max(0.0, 2 * max(lengths) - largest), largest
+
+
 def pole_comparison(w_mass, z_mass, w_width, z_width):
     """Return S, independent error and the sharp first-order correlation envelope."""
     mw, dmw = w_mass
@@ -36,9 +43,7 @@ def pole_comparison(w_mass, z_mass, w_width, z_width):
         2 * ratio_sq * gw * dgw / (mw**2 + gw**2),
         2 * ratio_sq * gz * dgz / (mz**2 + gz**2),
     )
-    largest = sum(contributions)
-    smallest = max(0.0, 2 * max(contributions) - largest)
-    return 1 - ratio_sq, hypot(*contributions), smallest, largest
+    return 1 - ratio_sq, *uncertainty_envelope(contributions)
 
 
 def main():
