@@ -1,0 +1,35 @@
+# PDG leptonic-decay review. All energies in MeV unless a key says otherwise.
+# Entries give (central value, standard error) or separately labelled errors.
+pion_rate:
+  branching_fraction: [0.9998770, 0.0000004]
+  lifetime_ns: [26.033, 0.005]
+  radiative_correction: [0.0176, 0.0021]
+  charged_pion_mass: [139.57039, 0.00018]
+  hbar_MeV_s: 6.582119569e-22
+# Even-year editions. Product = f_pi+ |V_ud|. Nuclear beta is the value
+# actually used by that edition's pion review. Printed errors need not agree
+# in their last digit when formed from independently rounded table entries.
+history_columns: [edition, product, rate_error, radiative_error, beta, beta_error, printed_fpi]
+history:
+  - [2016, 127.13, 0.02, 0.13, 0.97417, 0.00021, 130.50]
+  - [2018, 127.13, 0.02, 0.13, 0.97417, 0.00021, 130.50]
+  - [2020, 127.13, 0.02, 0.13, 0.97420, 0.00021, 130.50]
+  - [2022, 127.13, 0.02, 0.13, 0.97373, 0.00031, 130.56]
+  - [2024, 127.13, 0.01, 0.13, 0.97373, 0.00031, 130.56]
+  - [2026, 127.13, 0.01, 0.13, 0.97373, 0.00031, 130.56]
+lattice:
+  paper: https://arxiv.org/abs/1802.04248
+  mass_ratio: [53.94, 0.12]
+  scale_input: [130.50, 0.13]
+  mass_ratio_error_from_scale: 0.05
+ckm_review_nuclear: [0.97367, 0.00032]
+neutron:
+  master_numerator_s: 5099.33
+  delta_R: [0.03983, 0.00027]
+  # Vander Griend et al. Eq. (28). This prescription has its own matching.
+  two_loop_numerator_s: [5263.284, 0.017]
+  two_loop_short_distance: [0.04537, 0.00027]
+  two_loop_long_distance: [0.02704, 0.00007]
+  axial_ratio_magnitude: [1.27641, 0.00045, 0.00033]
+  # UCNtau combined 2017-22 campaigns: central, statistics, syst+, syst-.
+  measured_lifetime_s: [877.83, 0.22, 0.20, 0.17]

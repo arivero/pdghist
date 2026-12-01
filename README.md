@@ -257,6 +257,25 @@ significance would require their joint covariance. Testing scale dependence
 requires a matched definition of the running lepton and electroweak
 parameters, including electroweak thresholds.
 
+## What the pion decay width implies for the inverse mass test
+
+The 2016–2026 pion reviews keep $f_{\pi^+}|V_{ud}|=127.13$ MeV. A revision
+of the nuclear beta-decay input moved the inferred $f_{\pi^+}$ from 130.50 to
+130.56 MeV. The inverse down-quark Koide and lepton-trace hypotheses with
+$C_\pi=1/2$ instead give 129.9584 MeV from the lattice ratio $m_b/m_s$.
+The measured product then requires $|V_{ud}|=0.9782362$, exceeding the pion
+review's nuclear input by 0.0045062. Its independent-input error is 0.0011723,
+and arbitrary correlations permit an error as large as 0.0018790. The
+lattice analysis's published scale sensitivity implies that a 0.06 MeV
+change in its old calibration moves the model result by about 0.013 MeV.
+
+With the PDG neutron decay formula and PERKEO III axial coupling, the same
+hypotheses imply a neutron lifetime of 870.402 s, compared with the
+UCNτ result of 877.83 s. Run `python3 scripts/pion_decay_vud.py` to reproduce
+the six editions, the shared-scale response and the neutron comparison.
+[Calculation and primary sources](data/2026/src/pion_decay_calibration.md) ·
+[Machine-readable inputs](data/pion_decay_calibration.yaml)
+
 ## Edition-to-edition changes and their covariance
 
 Successive PDG averages reuse measurements, so the change between two editions
