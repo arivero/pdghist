@@ -45,6 +45,35 @@ quantities:
     unit: GeV
     value_text: 172.60+-0.27
     value_type: AC
+  u_over_d:
+    value: 0.462
+    error_positive: 0.02
+    error_negative: 0.02
+    unit: ''
+    value_text: 0.462+-0.020
+    value_type: V
+  s_over_d:
+    value: 19.5
+    error_positive: 2.5
+    error_negative: 2.5
+    unit: ''
+    value_text: 17 -- 22
+    value_type: V
+    limit_type: R
+  s_over_ud:
+    value: 27.33
+    error_positive: 0.18
+    error_negative: 0.14
+    unit: ''
+    value_text: 27.33+0.18-0.14
+    value_type: V
+  b_over_s:
+    value: 53.87683811928053
+    error_positive: 0.1172418913691991
+    error_negative: 0.1172418913691991
+    unit: ''
+    value_text: 53.88+-0.12
+    value_type: AC
   electron_mass:
     value: 0.51099895069
     error_positive: 1.6e-10

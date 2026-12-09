@@ -12,12 +12,15 @@ const TUPLES = [
     inverse: false,
     note: "the original Koide formula, exact",
     predicted: { year: 1983, ref: "Koide, PLB 120 (1983) 161" } },
-  { name: "(d, s, b)",
+  { name: "(d, s, b) · common scale", commonScale: true, inverse: true,
+    note: "MS-bar light masses at 2 GeV and the same-edition QCD b/s ratio",
+    predicted: { year: 2026, ref: "Rivero, PLB 877 (2026) 140510" } },
+  { name: "(d, s, b) · listing values",
     parts: [{ mass: "d_quark_mass", sign: +1 },
             { mass: "s_quark_mass", sign: +1 },
             { mass: "b_quark_mass", sign: +1 }],
     inverse: true,
-    note: "inverse Koide K⁻¹ = 2/3; the main result of the 2026 PLB paper",
+    note: "Historical comparison using each listed mass at its quoted scale",
     predicted: { year: 2026, ref: "Rivero, PLB 877 (2026) 140510" } },
   { name: "(t, b, c)",
     parts: [{ mass: "t_quark_mass", sign: +1 },
@@ -142,7 +145,46 @@ function koideFromParts(parts_values, inverse) {
   return sumA / (sumB * sumB);
 }
 
+// PDG light masses in the common-scale series are MS-bar at 2 GeV. The
+// independently tabulated b/s ratio carries both masses at one QCD scale.
+function downQuarkSeries(quantities) {
+  function measurements(key) {
+    const quantity = quantities.find(q => q.key === key);
+    const rows = quantity?.series.pdg_database || [];
+    return new Map(rows.filter(p => p.value > 0 && !p.limit_type).map(p => {
+      const unit = UNIT_TO_GEV[p.unit] || 1;
+      const errors = [p.error_positive, p.error_negative].filter(e => e != null);
+      return [p.year, { value: p.value * unit,
+        error: errors.length ? Math.max(...errors.map(Math.abs)) * unit : null }];
+    }));
+  }
+  const down = measurements("d_quark_mass");
+  const strange = measurements("s_quark_mass");
+  const bottomRatio = measurements("b_over_s");
+  const out = [];
+  for (const [year, b] of bottomRatio) {
+    const d = down.get(year), s = strange.get(year);
+    if (!d || !s) continue;
+    const ratio = s.value / d.value;
+    const x = Math.sqrt(ratio), z = 1 / Math.sqrt(b.value);
+    const sum = x + 1 + z, sum2 = x*x + 1 + z*z;
+    const K = sum2 / sum**2;
+    const dLogLight = x * (x*sum - sum2) / sum**3;
+    const dLogHeavy = -z * (z*sum - sum2) / sum**3;
+    // The upper first-order standard deviation over all admissible
+    // correlations is the sum of the absolute input contributions.
+    const lightError = d.error == null || s.error == null ? null
+      : s.error / s.value + d.error / d.value;
+    const sigma = lightError == null || b.error == null ? null
+      : Math.abs(dLogLight)*lightError + Math.abs(dLogHeavy)*b.error/b.value;
+    out.push({year, K, sigma, ratio,
+      ratioError: lightError == null ? null : ratio*lightError});
+  }
+  return out.sort((a, b) => a.year - b.year);
+}
+
 function tupleSeries(tuple, quantities) {
+  if (tuple.commonScale) return downQuarkSeries(quantities);
   // collect every quantity_key that any part references
   const keys = new Set();
   for (const part of tuple.parts) {
@@ -211,6 +253,7 @@ function niceTicks(min, max, target) {
 
 function renderKoidePlot(tuple, series) {
   const inverse = tuple.inverse;
+  const [targetLow, targetHigh] = tuple.band || [TARGET, TARGET];
   const W = 460, H = 240;
   const m = { l: 60, r: 16, t: 16, b: 38 };
   const iw = W - m.l - m.r, ih = H - m.t - m.b;
@@ -231,8 +274,8 @@ function renderKoidePlot(tuple, series) {
     xmin = Math.min(xmin, tuple.predicted.year);
     xmax = Math.max(xmax, tuple.predicted.year);
   }
-  if (!Number.isFinite(ymin)) { ymin = TARGET - 0.01; ymax = TARGET + 0.01; }
-  ymin = Math.min(ymin, TARGET); ymax = Math.max(ymax, TARGET);
+  if (!Number.isFinite(ymin)) { ymin = targetLow - 0.01; ymax = targetHigh + 0.01; }
+  ymin = Math.min(ymin, targetLow); ymax = Math.max(ymax, targetHigh);
   const xpad = (xmax - xmin) * 0.04 || 1;
   xmin -= xpad; xmax += xpad;
   const ypad = (ymax - ymin) * 0.1 || 0.01;
@@ -259,14 +302,17 @@ function renderKoidePlot(tuple, series) {
   el("line", { x1: m.l, y1: m.t + ih, x2: m.l + iw, y2: m.t + ih,
     class: "axis" }, svg);
 
-  // target line at 2/3
-  const yT = Y(TARGET);
+  const yT = Y(targetHigh);
+  if (tuple.band) {
+    el("rect", { x: m.l, y: yT, width: iw, height: Y(targetLow) - yT,
+      fill: "#bf3989", opacity: 0.2 }, svg);
+  }
   el("line", { x1: m.l, y1: yT, x2: m.l + iw, y2: yT,
     stroke: "#bf3989", "stroke-dasharray": "5 3",
     "stroke-width": 1.2, opacity: 0.85 }, svg);
   el("text", { x: m.l + iw - 4, y: yT - 3, "text-anchor": "end",
     class: "annotation-label", fill: "#bf3989" }, svg).textContent =
-    (inverse ? "K⁻¹ = 2/3" : "K = 2/3");
+    tuple.targetLabel || (inverse ? "K⁻¹ = 2/3" : "K = 2/3");
 
   // connecting line
   const d = series.map((p, i) =>
@@ -291,7 +337,7 @@ function renderKoidePlot(tuple, series) {
   el("text", { x: 12, y: m.t + ih / 2, "text-anchor": "middle",
     class: "axis-title",
     transform: `rotate(-90 12 ${m.t + ih / 2})` }, svg).textContent =
-    inverse ? "K⁻¹" : "K";
+    tuple.axisLabel || (inverse ? "K⁻¹" : "K");
 
   // postdiction year - vertical dashed line + label
   if (tuple.predicted) {
@@ -319,13 +365,15 @@ function renderKoideTable(tuples, quantities) {
     const devStr = dev != null
       ? `${dev > 0 ? "+" : ""}${dev.toFixed(3)}%` : "—";
     const yr = t.predicted ? t.predicted.year : "—";
+    const uncertainty = t.commonScale && last?.sigma != null
+      ? ` (σ ≤ ${last.sigma.toFixed(5)})` : "";
     const ref = t.predicted ? t.predicted.ref : "";
     const tr = document.createElement("tr");
     tr.innerHTML =
       `<td>${t.name}</td>` +
       `<td>${t.inverse ? "K⁻¹" : "K"} = 2/3</td>` +
       `<td class="num">0.66667</td>` +
-      `<td class="num">${last ? last.K.toFixed(6) : "—"}</td>` +
+      `<td class="num">${last ? last.K.toFixed(6) + uncertainty : "—"}</td>` +
       `<td class="num">${devStr}</td>` +
       `<td>${yr}</td>` +
       `<td><span title="${ref}">${t.note}</span></td>`;
@@ -410,6 +458,11 @@ fetch("data.json", { cache: "no-store" })
   .then(data => {
     renderKoideTable(TUPLES, data.quantities);
     renderKoidePlots(TUPLES, data.quantities);
+    const lightHistory = downQuarkSeries(data.quantities).map(p =>
+      ({ year: p.year, K: p.ratio, sigma: p.ratioError }));
+    document.getElementById("light-ratio-band").appendChild(renderKoidePlot({
+      band: [19.69448, 20.141], axisLabel: "m_s/m_d", targetLabel: "registered scale band"
+    }, lightHistory));
     renderCasimirTable(data.quantities);
   })
   .catch(err => {

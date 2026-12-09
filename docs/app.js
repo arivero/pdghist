@@ -209,6 +209,7 @@ function applyRecent(q) {
 
 function renderPlot(q0) {
   const q = applyRecent(q0);
+  const isRatioRange = p => q.category === "quark mass ratio" && p.limit_type === "R";
   const W = 460, H = 300;
   const m = { l: 60, r: 16, t: 16, b: 38 };
   const iw = W - m.l - m.r, ih = H - m.t - m.b;
@@ -304,7 +305,7 @@ function renderPlot(q0) {
     if (!pts.length) continue;
     const cfg = SERIES[sk];
 
-    const solid = pts.filter(p => !isLimit(p));
+    const solid = pts.filter(p => !isLimit(p) && !isRatioRange(p));
     if (solid.length > 1) {
       const d = solid.map((p, i) =>
         (i ? "L" : "M") + X(p.year) + " " + Y(p.value)).join(" ");
@@ -335,7 +336,10 @@ function renderPlot(q0) {
       }
 
       let mark;
-      if (limit) {
+      if (isRatioRange(p)) {
+        mark = el("line", { x1: cx, x2: cx, y1: Y(p.value + ep), y2: Y(p.value - en),
+          stroke: cfg.color, "stroke-width": 4, opacity: 0.6 }, svg);
+      } else if (limit) {
         const up = /^\s*>/.test(p.value_text), dy = up ? -6 : 6;
         mark = el("path", { d: `M${cx - 4} ${cy} L${cx + 4} ${cy} ` +
           `L${cx} ${cy + dy} Z`, fill: "none", stroke: cfg.color,
@@ -366,7 +370,8 @@ function renderPlot(q0) {
       mark.addEventListener("mousemove", e => showTip(
         `<strong>${p.year}</strong> &middot; ${cfg.label}<br>` +
         `${q.symbol} = ${txt}${q.unit ? " " + q.unit : ""}` +
-        (limit ? " <em>(limit)</em>" : "") + pointExtraHtml(q0, sk, p),
+        (limit ? " <em>(limit)</em>" : "") +
+        (isRatioRange(p) ? " <em>(PDG range)</em>" : "") + pointExtraHtml(q0, sk, p),
         e.clientX, e.clientY));
       mark.addEventListener("mouseleave", hideTip);
     }

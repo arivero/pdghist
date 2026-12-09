@@ -38,7 +38,7 @@
       <th>tuple</th>
       <th>type</th>
       <th>predicted K</th>
-      <th>K from PDG 2026</th>
+      <th>K from latest shared edition</th>
       <th>deviation</th>
       <th>postdicted</th>
       <th>note (hover for citation)</th>
@@ -52,11 +52,30 @@
   to 0.04%). Drawn as a pink dashed line on the b-quark mass card on the
   main page.</p>
 
-  <p class="tagline">The down-quark <em>inverse</em> Koide tuple hits the
-  fixed point <code>K⁻¹ = 2/3</code> exactly at
-  <strong>Q &asymp; 280 TeV</strong> under SM RG running (Martin-Robertson
-  SMDR, 5-loop). At Q = M_Z the value is K⁻¹ = 0.66750 (+0.13% from 2/3);
-  at Planck scale, 0.66539 (&minus;0.19%).</p>
+  <p class="tagline">The common-scale row combines each edition’s MS-bar light masses at
+  2 GeV with its dimensionless QCD ratio <i>m</i><sub>b</sub>/<i>m</i><sub>s</sub>
+  (Q005A00). It starts when all three inputs are available. The listing-value row uses
+  the masses as tabulated. In 2026 the bottom mass is quoted at its own scale.
+  Common-scale error bars show the upper linearized standard deviation over unknown
+  input correlations, using the larger quoted error for each input.
+  With the 2018 lattice ratio 53.94(12) and uncorrelated 2026 light masses the
+  reference value is 0.66704 ± 0.00172.
+  <a href="https://pdg.lbl.gov/2026/listings/rpp2026-list-b-quark.pdf">PDG bottom listing</a> ·
+  <a href="https://arxiv.org/abs/1802.04248">Lattice ratio, Eq. (5.7)</a></p>
+
+  <p class="tagline">On the published SMDR central trajectory, the inverse ratio
+  crosses 2/3 near 280 TeV. Its change from the Z mass to the Planck scale is
+  0.32% of 2/3. The reference input uncertainty above is 0.26% of 2/3.
+  The horizontal band below spans the light ratios required when the relation
+  is imposed at different scales. The required ratios are 19.694 at the low-scale
+  lattice input, 19.733 at the Z mass, 19.894 at 280 TeV, and 20.141 at
+  1.22 × 10<sup>19</sup> GeV. Its endpoints represent different hypotheses.
+  The points show same-edition strange/down mass ratios with the upper covariance
+  envelope. The PDG separately lists a range, 17–22 in 2026.
+  <a href="https://github.com/arivero/physres2/issues/4">Scale hypotheses and registration</a> ·
+  <a href="https://github.com/arivero/physres2/blob/4384d8fb1c44489a8c24239510f0c1f87cdaa8ff/calculations/inverse_koide_ratio.py">Joint lattice covariance calculation</a> ·
+  <a href="index.html#cat-quark-mass-ratio">Four listed quark-ratio histories</a></p>
+  <div id="light-ratio-band" class="card"><h3>Strange/down mass ratio by edition</h3></div>
 
   <h3>K(year) per tuple</h3>
   <p class="tagline">Computed live from the PDG mass history. Pink dashed

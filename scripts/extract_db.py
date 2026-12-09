@@ -32,6 +32,10 @@ QUANTITIES = [
     ("c_quark_mass",   "Q004M",   "Charm quark mass",   "m_c",    "quark mass"),
     ("b_quark_mass",   "Q005M",   "Bottom quark mass",  "m_b",    "quark mass"),
     ("t_quark_mass",   "Q007TP",  "Top quark mass",     "m_t",    "quark mass"),
+    ("u_over_d",  "Q123MR0", "Up / down quark mass", "m_u/m_d", "quark mass ratio"),
+    ("s_over_d",  "Q123MR1", "Strange / down quark mass", "m_s/m_d", "quark mass ratio"),
+    ("s_over_ud", "Q123MR5", "Strange / mean light quark mass", "m_s/m_ud", "quark mass ratio"),
+    ("b_over_s",  "Q005A00", "Bottom / strange quark mass", "m_b/m_s", "quark mass ratio"),
     ("electron_mass",  "S003M",   "Electron mass",      "m_e",    "lepton mass"),
     ("muon_mass",      "S004M",   "Muon mass",          "m_mu",   "lepton mass"),
     ("tau_mass",       "S035M",   "Tau mass",           "m_tau",  "lepton mass"),
@@ -131,7 +135,10 @@ def main():
             value = r["value"]
             err_p, err_n = r["error_positive"], r["error_negative"]
             if value is None:
-                parsed = parse_value_text(r["value_text"])
+                value_text = r["value_text"]
+                if category == "quark mass ratio" and r["limit_type"] == "R" and value_text:
+                    value_text = value_text.replace(" -- ", " to ")
+                parsed = parse_value_text(value_text)
                 if parsed is None:
                     continue
                 value, err_p, err_n = parsed

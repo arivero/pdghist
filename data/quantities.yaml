@@ -229,6 +229,124 @@ quantities:
   - 2025
   - 2026
   n_editions: 30
+- key: u_over_d
+  pdgid: Q123MR0
+  name: Up / down quark mass
+  symbol: m_u/m_d
+  category: quark mass ratio
+  editions:
+  - 1994
+  - 1996
+  - 1997
+  - 1998
+  - 2000
+  - 2002
+  - 2003
+  - 2004
+  - 2005
+  - 2006
+  - 2007
+  - 2008
+  - 2009
+  - 2010
+  - 2011
+  - 2012
+  - 2013
+  - 2014
+  - 2015
+  - 2016
+  - 2017
+  - 2018
+  - 2019
+  - 2020
+  - 2021
+  - 2022
+  - 2023
+  - 2024
+  - 2025
+  - 2026
+  n_editions: 30
+- key: s_over_d
+  pdgid: Q123MR1
+  name: Strange / down quark mass
+  symbol: m_s/m_d
+  category: quark mass ratio
+  editions:
+  - 1994
+  - 1996
+  - 1997
+  - 1998
+  - 2000
+  - 2002
+  - 2003
+  - 2004
+  - 2005
+  - 2006
+  - 2007
+  - 2008
+  - 2009
+  - 2010
+  - 2011
+  - 2012
+  - 2013
+  - 2014
+  - 2015
+  - 2016
+  - 2017
+  - 2018
+  - 2019
+  - 2020
+  - 2021
+  - 2022
+  - 2023
+  - 2024
+  - 2025
+  - 2026
+  n_editions: 30
+- key: s_over_ud
+  pdgid: Q123MR5
+  name: Strange / mean light quark mass
+  symbol: m_s/m_ud
+  category: quark mass ratio
+  editions:
+  - 2005
+  - 2006
+  - 2007
+  - 2008
+  - 2009
+  - 2010
+  - 2011
+  - 2012
+  - 2013
+  - 2014
+  - 2015
+  - 2016
+  - 2017
+  - 2018
+  - 2019
+  - 2020
+  - 2021
+  - 2022
+  - 2023
+  - 2024
+  - 2025
+  - 2026
+  n_editions: 22
+- key: b_over_s
+  pdgid: Q005A00
+  name: Bottom / strange quark mass
+  symbol: m_b/m_s
+  category: quark mass ratio
+  editions:
+  - 2019
+  - 2020
+  - 2021
+  - 2022
+  - 2023
+  - 2024
+  - 2025
+  - 2026
+  n_editions: 8
 - key: electron_mass
   pdgid: S003M
   name: Electron mass

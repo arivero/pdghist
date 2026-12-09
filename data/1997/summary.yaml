@@ -50,6 +50,22 @@ quantities:
     unit: GeV
     value_text: 180+-12
     value_type: AC
+  u_over_d:
+    value: 0.475
+    error_positive: 0.22499999999999998
+    error_negative: 0.22499999999999998
+    unit: ''
+    value_text: 0.25 to 0.70
+    value_type: V
+    limit_type: R
+  s_over_d:
+    value: 21.0
+    error_positive: 4.0
+    error_negative: 4.0
+    unit: ''
+    value_text: 17 to 25
+    value_type: V
+    limit_type: R
   electron_mass:
     value: 0.51099907
     error_positive: 1.5e-07

@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-26 17:21:22",
+ "generated": "2026-12-09 01:53:49",
  "about": "History of PDG values for fundamental Standard Model parameters. x = PDG edition year, y = value with errors.",
  "sources": {
   "pdg_database": "PDG pdgall SQLite database (all editions)",
@@ -21,7 +21,8 @@
   "lepton mass",
   "neutrino mass-squared difference",
   "neutrino mixing",
-  "quark mass"
+  "quark mass",
+  "quark mass ratio"
  ],
  "quantities": [
   {
@@ -2705,6 +2706,958 @@
       "unit": "GeV"
      }
     ]
+   }
+  },
+  {
+   "key": "u_over_d",
+   "name": "Up / down quark mass",
+   "symbol": "m_u/m_d",
+   "category": "quark mass ratio",
+   "pdgid": "Q123MR0",
+   "unit": "",
+   "series": {
+    "pdg_database": [
+     {
+      "year": 1994,
+      "value": 0.475,
+      "error_positive": 0.22499999999999998,
+      "error_negative": 0.22499999999999998,
+      "unit": "",
+      "value_text": "0.25 to 0.70",
+      "value_type": "V",
+      "limit_type": "R"
+     },
+     {
+      "year": 1996,
+      "value": 0.475,
+      "error_positive": 0.22499999999999998,
+      "error_negative": 0.22499999999999998,
+      "unit": "",
+      "value_text": "0.25 to 0.70",
+      "value_type": "V",
+      "limit_type": "R"
+     },
+     {
+      "year": 1997,
+      "value": 0.475,
+      "error_positive": 0.22499999999999998,
+      "error_negative": 0.22499999999999998,
+      "unit": "",
+      "value_text": "0.25 to 0.70",
+      "value_type": "V",
+      "limit_type": "R"
+     },
+     {
+      "year": 1998,
+      "value": 0.44999999999999996,
+      "error_positive": 0.24999999999999997,
+      "error_negative": 0.24999999999999997,
+      "unit": "",
+      "value_text": "0.2 to 0.7",
+      "value_type": "V",
+      "limit_type": "R"
+     },
+     {
+      "year": 2000,
+      "value": 0.5,
+      "error_positive": 0.30000000000000004,
+      "error_negative": 0.30000000000000004,
+      "unit": "",
+      "value_text": "0.2 to 0.8",
+      "value_type": "V",
+      "limit_type": "R"
+     },
+     {
+      "year": 2002,
+      "value": 0.44999999999999996,
+      "error_positive": 0.24999999999999997,
+      "error_negative": 0.24999999999999997,
+      "unit": "",
+      "value_text": "0.2 to 0.7",
+      "value_type": "V",
+      "limit_type": "R"
+     },
+     {
+      "year": 2003,
+      "value": 0.44999999999999996,
+      "error_positive": 0.24999999999999997,
+      "error_negative": 0.24999999999999997,
+      "unit": "",
+      "value_text": "0.2 to 0.7",
+      "value_type": "V",
+      "limit_type": "R"
+     },
+     {
+      "year": 2004,
+      "value": 0.5,
+      "error_positive": 0.19999999999999998,
+      "error_negative": 0.19999999999999998,
+      "unit": "",
+      "value_text": "0.3 to 0.7",
+      "value_type": "V",
+      "limit_type": "R"
+     },
+     {
+      "year": 2005,
+      "value": 0.5,
+      "error_positive": 0.19999999999999998,
+      "error_negative": 0.19999999999999998,
+      "unit": "",
+      "value_text": "0.3 to 0.7",
+      "value_type": "V",
+      "limit_type": "R"
+     },
+     {
+      "year": 2006,
+      "value": 0.44999999999999996,
+      "error_positive": 0.15,
+      "error_negative": 0.15,
+      "unit": "",
+      "value_text": "0.3 to 0.6",
+      "value_type": "V",
+      "limit_type": "R"
+     },
+     {
+      "year": 2007,
+      "value": 0.44999999999999996,
+      "error_positive": 0.15,
+      "error_negative": 0.15,
+      "unit": "",
+      "value_text": "0.3 to 0.6",
+      "value_type": "V",
+      "limit_type": "R"
+     },
+     {
+      "year": 2008,
+      "value": 0.506,
+      "error_positive": 0.094,
+      "error_negative": 0.156,
+      "unit": "",
+      "value_text": "0.506+0.094-0.156 (0.35 -- 0.60)",
+      "value_type": "V",
+      "limit_type": "R"
+     },
+     {
+      "year": 2009,
+      "value": 0.506,
+      "error_positive": 0.094,
+      "error_negative": 0.156,
+      "unit": "",
+      "value_text": "0.506+0.094-0.156 (0.35 -- 0.60)",
+      "value_type": "V",
+      "limit_type": "R"
+     },
+     {
+      "year": 2010,
+      "value": 0.494,
+      "error_positive": 0.106,
+      "error_negative": 0.144,
+      "unit": "",
+      "value_text": "0.494+0.106-0.144 (0.35 -- 0.60)",
+      "value_type": "V",
+      "limit_type": "R"
+     },
+     {
+      "year": 2011,
+      "value": 0.5,
+      "error_positive": 0.1,
+      "error_negative": 0.15,
+      "unit": "",
+      "value_text": "0.50+0.10-0.15 (0.35 -- 0.60)",
+      "value_type": "V",
+      "limit_type": "R"
+     },
+     {
+      "year": 2012,
+      "value": 0.48,
+      "error_positive": 0.09999999999999998,
+      "error_negative": 0.09999999999999998,
+      "unit": "",
+      "value_text": "0.38 -- 0.58",
+      "value_type": "V",
+      "limit_type": "R"
+     },
+     {
+      "year": 2013,
+      "value": 0.48,
+      "error_positive": 0.09999999999999998,
+      "error_negative": 0.09999999999999998,
+      "unit": "",
+      "value_text": "0.38 -- 0.58",
+      "value_type": "V",
+      "limit_type": "R"
+     },
+     {
+      "year": 2014,
+      "value": 0.48,
+      "error_positive": 0.09999999999999998,
+      "error_negative": 0.09999999999999998,
+      "unit": "",
+      "value_text": "0.38 -- 0.58",
+      "value_type": "V",
+      "limit_type": "R"
+     },
+     {
+      "year": 2015,
+      "value": 0.48,
+      "error_positive": 0.09999999999999998,
+      "error_negative": 0.09999999999999998,
+      "unit": "",
+      "value_text": "0.38 -- 0.58",
+      "value_type": "V",
+      "limit_type": "R"
+     },
+     {
+      "year": 2016,
+      "value": 0.48,
+      "error_positive": 0.09999999999999998,
+      "error_negative": 0.09999999999999998,
+      "unit": "",
+      "value_text": "0.38 -- 0.58",
+      "value_type": "V",
+      "limit_type": "R"
+     },
+     {
+      "year": 2017,
+      "value": 0.48,
+      "error_positive": 0.09999999999999998,
+      "error_negative": 0.09999999999999998,
+      "unit": "",
+      "value_text": "0.38 -- 0.58",
+      "value_type": "V",
+      "limit_type": "R"
+     },
+     {
+      "year": 2018,
+      "value": 0.48,
+      "error_positive": 0.07,
+      "error_negative": 0.08,
+      "unit": "",
+      "value_text": "0.48+0.07-0.08",
+      "value_type": "V",
+      "limit_type": null
+     },
+     {
+      "year": 2019,
+      "value": 0.47,
+      "error_positive": 0.06,
+      "error_negative": 0.07,
+      "unit": "",
+      "value_text": "0.47+0.06-0.07",
+      "value_type": "V",
+      "limit_type": null
+     },
+     {
+      "year": 2020,
+      "value": 0.47,
+      "error_positive": 0.06,
+      "error_negative": 0.07,
+      "unit": "",
+      "value_text": "0.47+0.06-0.07",
+      "value_type": "V",
+      "limit_type": null
+     },
+     {
+      "year": 2021,
+      "value": 0.47,
+      "error_positive": 0.06,
+      "error_negative": 0.07,
+      "unit": "",
+      "value_text": "0.47+0.06-0.07",
+      "value_type": "V",
+      "limit_type": null
+     },
+     {
+      "year": 2022,
+      "value": 0.474,
+      "error_positive": 0.056,
+      "error_negative": 0.074,
+      "unit": "",
+      "value_text": "0.474+0.056-0.074",
+      "value_type": "V",
+      "limit_type": null
+     },
+     {
+      "year": 2023,
+      "value": 0.474,
+      "error_positive": 0.056,
+      "error_negative": 0.074,
+      "unit": "",
+      "value_text": "0.474+0.056-0.074",
+      "value_type": "V",
+      "limit_type": null
+     },
+     {
+      "year": 2024,
+      "value": 0.462,
+      "error_positive": 0.02,
+      "error_negative": 0.02,
+      "unit": "",
+      "value_text": "0.462+-0.020",
+      "value_type": "V",
+      "limit_type": null
+     },
+     {
+      "year": 2025,
+      "value": 0.462,
+      "error_positive": 0.02,
+      "error_negative": 0.02,
+      "unit": "",
+      "value_text": "0.462+-0.020",
+      "value_type": "V",
+      "limit_type": null
+     },
+     {
+      "year": 2026,
+      "value": 0.462,
+      "error_positive": 0.02,
+      "error_negative": 0.02,
+      "unit": "",
+      "value_text": "0.462+-0.020",
+      "value_type": "V",
+      "limit_type": null
+     }
+    ],
+    "mass_width_file": []
+   }
+  },
+  {
+   "key": "s_over_d",
+   "name": "Strange / down quark mass",
+   "symbol": "m_s/m_d",
+   "category": "quark mass ratio",
+   "pdgid": "Q123MR1",
+   "unit": "",
+   "series": {
+    "pdg_database": [
+     {
+      "year": 1994,
+      "value": 21.0,
+      "error_positive": 4.0,
+      "error_negative": 4.0,
+      "unit": "",
+      "value_text": "17 to 25",
+      "value_type": "V",
+      "limit_type": "R"
+     },
+     {
+      "year": 1996,
+      "value": 21.0,
+      "error_positive": 4.0,
+      "error_negative": 4.0,
+      "unit": "",
+      "value_text": "17 to 25",
+      "value_type": "V",
+      "limit_type": "R"
+     },
+     {
+      "year": 1997,
+      "value": 21.0,
+      "error_positive": 4.0,
+      "error_negative": 4.0,
+      "unit": "",
+      "value_text": "17 to 25",
+      "value_type": "V",
+      "limit_type": "R"
+     },
+     {
+      "year": 1998,
+      "value": 21.0,
+      "error_positive": 4.0,
+      "error_negative": 4.0,
+      "unit": "",
+      "value_text": "17 to 25",
+      "value_type": "V",
+      "limit_type": "R"
+     },
+     {
+      "year": 2000,
+      "value": 21.0,
+      "error_positive": 4.0,
+      "error_negative": 4.0,
+      "unit": "",
+      "value_text": "17 to 25",
+      "value_type": "V",
+      "limit_type": "R"
+     },
+     {
+      "year": 2002,
+      "value": 19.5,
+      "error_positive": 2.5,
+      "error_negative": 2.5,
+      "unit": "",
+      "value_text": "17 to 22",
+      "value_type": "V",
+      "limit_type": "R"
+     },
+     {
+      "year": 2003,
+      "value": 19.5,
+      "error_positive": 2.5,
+      "error_negative": 2.5,
+      "unit": "",
+      "value_text": "17 to 22",
+      "value_type": "V",
+      "limit_type": "R"
+     },
+     {
+      "year": 2004,
+      "value": 19.5,
+      "error_positive": 2.5,
+      "error_negative": 2.5,
+      "unit": "",
+      "value_text": "17 to 22",
+      "value_type": "V",
+      "limit_type": "R"
+     },
+     {
+      "year": 2005,
+      "value": 19.5,
+      "error_positive": 2.5,
+      "error_negative": 2.5,
+      "unit": "",
+      "value_text": "17 to 22",
+      "value_type": "V",
+      "limit_type": "R"
+     },
+     {
+      "year": 2006,
+      "value": 19.5,
+      "error_positive": 2.5,
+      "error_negative": 2.5,
+      "unit": "",
+      "value_text": "17 to 22",
+      "value_type": "V",
+      "limit_type": "R"
+     },
+     {
+      "year": 2007,
+      "value": 19.5,
+      "error_positive": 2.5,
+      "error_negative": 2.5,
+      "unit": "",
+      "value_text": "17 to 22",
+      "value_type": "V",
+      "limit_type": "R"
+     },
+     {
+      "year": 2008,
+      "value": 19.5,
+      "error_positive": 2.5,
+      "error_negative": 2.5,
+      "unit": "",
+      "value_text": "17 to 22",
+      "value_type": "V",
+      "limit_type": "R"
+     },
+     {
+      "year": 2009,
+      "value": 19.5,
+      "error_positive": 2.5,
+      "error_negative": 2.5,
+      "unit": "",
+      "value_text": "17 to 22",
+      "value_type": "V",
+      "limit_type": "R"
+     },
+     {
+      "year": 2010,
+      "value": 19.5,
+      "error_positive": 2.5,
+      "error_negative": 2.5,
+      "unit": "",
+      "value_text": "17 to 22",
+      "value_type": "V",
+      "limit_type": "R"
+     },
+     {
+      "year": 2011,
+      "value": 19.5,
+      "error_positive": 2.5,
+      "error_negative": 2.5,
+      "unit": "",
+      "value_text": "17 to 22",
+      "value_type": "V",
+      "limit_type": "R"
+     },
+     {
+      "year": 2012,
+      "value": 19.5,
+      "error_positive": 2.5,
+      "error_negative": 2.5,
+      "unit": "",
+      "value_text": "17 -- 22",
+      "value_type": "V",
+      "limit_type": "R"
+     },
+     {
+      "year": 2013,
+      "value": 19.5,
+      "error_positive": 2.5,
+      "error_negative": 2.5,
+      "unit": "",
+      "value_text": "17 -- 22",
+      "value_type": "V",
+      "limit_type": "R"
+     },
+     {
+      "year": 2014,
+      "value": 19.5,
+      "error_positive": 2.5,
+      "error_negative": 2.5,
+      "unit": "",
+      "value_text": "17 -- 22",
+      "value_type": "V",
+      "limit_type": "R"
+     },
+     {
+      "year": 2015,
+      "value": 19.5,
+      "error_positive": 2.5,
+      "error_negative": 2.5,
+      "unit": "",
+      "value_text": "17 -- 22",
+      "value_type": "V",
+      "limit_type": "R"
+     },
+     {
+      "year": 2016,
+      "value": 19.5,
+      "error_positive": 2.5,
+      "error_negative": 2.5,
+      "unit": "",
+      "value_text": "17 -- 22",
+      "value_type": "V",
+      "limit_type": "R"
+     },
+     {
+      "year": 2017,
+      "value": 19.5,
+      "error_positive": 2.5,
+      "error_negative": 2.5,
+      "unit": "",
+      "value_text": "17 -- 22",
+      "value_type": "V",
+      "limit_type": "R"
+     },
+     {
+      "year": 2018,
+      "value": 19.5,
+      "error_positive": 2.5,
+      "error_negative": 2.5,
+      "unit": "",
+      "value_text": "17 -- 22",
+      "value_type": "V",
+      "limit_type": "R"
+     },
+     {
+      "year": 2019,
+      "value": 19.5,
+      "error_positive": 2.5,
+      "error_negative": 2.5,
+      "unit": "",
+      "value_text": "17 -- 22",
+      "value_type": "V",
+      "limit_type": "R"
+     },
+     {
+      "year": 2020,
+      "value": 19.5,
+      "error_positive": 2.5,
+      "error_negative": 2.5,
+      "unit": "",
+      "value_text": "17 -- 22",
+      "value_type": "V",
+      "limit_type": "R"
+     },
+     {
+      "year": 2021,
+      "value": 19.5,
+      "error_positive": 2.5,
+      "error_negative": 2.5,
+      "unit": "",
+      "value_text": "17 -- 22",
+      "value_type": "V",
+      "limit_type": "R"
+     },
+     {
+      "year": 2022,
+      "value": 19.5,
+      "error_positive": 2.5,
+      "error_negative": 2.5,
+      "unit": "",
+      "value_text": "17 -- 22",
+      "value_type": "V",
+      "limit_type": "R"
+     },
+     {
+      "year": 2023,
+      "value": 19.5,
+      "error_positive": 2.5,
+      "error_negative": 2.5,
+      "unit": "",
+      "value_text": "17 -- 22",
+      "value_type": "V",
+      "limit_type": "R"
+     },
+     {
+      "year": 2024,
+      "value": 19.5,
+      "error_positive": 2.5,
+      "error_negative": 2.5,
+      "unit": "",
+      "value_text": "17 -- 22",
+      "value_type": "V",
+      "limit_type": "R"
+     },
+     {
+      "year": 2025,
+      "value": 19.5,
+      "error_positive": 2.5,
+      "error_negative": 2.5,
+      "unit": "",
+      "value_text": "17 -- 22",
+      "value_type": "V",
+      "limit_type": "R"
+     },
+     {
+      "year": 2026,
+      "value": 19.5,
+      "error_positive": 2.5,
+      "error_negative": 2.5,
+      "unit": "",
+      "value_text": "17 -- 22",
+      "value_type": "V",
+      "limit_type": "R"
+     }
+    ],
+    "mass_width_file": []
+   }
+  },
+  {
+   "key": "s_over_ud",
+   "name": "Strange / mean light quark mass",
+   "symbol": "m_s/m_ud",
+   "category": "quark mass ratio",
+   "pdgid": "Q123MR5",
+   "unit": "",
+   "series": {
+    "pdg_database": [
+     {
+      "year": 2005,
+      "value": 27.5,
+      "error_positive": 2.5,
+      "error_negative": 2.5,
+      "unit": "",
+      "value_text": "25 to 30",
+      "value_type": "V",
+      "limit_type": "R"
+     },
+     {
+      "year": 2006,
+      "value": 27.5,
+      "error_positive": 2.5,
+      "error_negative": 2.5,
+      "unit": "",
+      "value_text": "25 to 30",
+      "value_type": "V",
+      "limit_type": "R"
+     },
+     {
+      "year": 2007,
+      "value": 27.5,
+      "error_positive": 2.5,
+      "error_negative": 2.5,
+      "unit": "",
+      "value_text": "25 to 30",
+      "value_type": "V",
+      "limit_type": "R"
+     },
+     {
+      "year": 2008,
+      "value": 27.5,
+      "error_positive": 2.5,
+      "error_negative": 2.5,
+      "unit": "",
+      "value_text": "25 to 30",
+      "value_type": "V",
+      "limit_type": "R"
+     },
+     {
+      "year": 2009,
+      "value": 27.5,
+      "error_positive": 2.5,
+      "error_negative": 2.5,
+      "unit": "",
+      "value_text": "25 to 30",
+      "value_type": "V",
+      "limit_type": "R"
+     },
+     {
+      "year": 2010,
+      "value": 26.0,
+      "error_positive": 4.0,
+      "error_negative": 4.0,
+      "unit": "",
+      "value_text": "22 to 30",
+      "value_type": "V",
+      "limit_type": "R"
+     },
+     {
+      "year": 2011,
+      "value": 26.0,
+      "error_positive": 4.0,
+      "error_negative": 4.0,
+      "unit": "",
+      "value_text": "22 to 30",
+      "value_type": "V",
+      "limit_type": "R"
+     },
+     {
+      "year": 2012,
+      "value": 27.0,
+      "error_positive": 1.0,
+      "error_negative": 1.0,
+      "unit": "",
+      "value_text": "27+-1",
+      "value_type": "V",
+      "limit_type": null
+     },
+     {
+      "year": 2013,
+      "value": 27.5,
+      "error_positive": 1.0,
+      "error_negative": 1.0,
+      "unit": "",
+      "value_text": "27.5+-1.0",
+      "value_type": "V",
+      "limit_type": null
+     },
+     {
+      "year": 2014,
+      "value": 27.5,
+      "error_positive": 1.0,
+      "error_negative": 1.0,
+      "unit": "",
+      "value_text": "27.5+-1.0",
+      "value_type": "V",
+      "limit_type": null
+     },
+     {
+      "year": 2015,
+      "value": 27.5,
+      "error_positive": 1.0,
+      "error_negative": 1.0,
+      "unit": "",
+      "value_text": "27.5+-1.0",
+      "value_type": "V",
+      "limit_type": null
+     },
+     {
+      "year": 2016,
+      "value": 27.3,
+      "error_positive": 0.7,
+      "error_negative": 0.7,
+      "unit": "",
+      "value_text": "27.3+-0.7",
+      "value_type": "V",
+      "limit_type": null
+     },
+     {
+      "year": 2017,
+      "value": 27.3,
+      "error_positive": 0.7,
+      "error_negative": 0.7,
+      "unit": "",
+      "value_text": "27.3+-0.7",
+      "value_type": "V",
+      "limit_type": null
+     },
+     {
+      "year": 2018,
+      "value": 27.3,
+      "error_positive": 0.7,
+      "error_negative": 0.7,
+      "unit": "",
+      "value_text": "27.3+-0.7",
+      "value_type": "V",
+      "limit_type": null
+     },
+     {
+      "year": 2019,
+      "value": 27.3,
+      "error_positive": 0.7,
+      "error_negative": 1.3,
+      "unit": "",
+      "value_text": "27.3+0.7-1.3",
+      "value_type": "V",
+      "limit_type": null
+     },
+     {
+      "year": 2020,
+      "value": 27.3,
+      "error_positive": 0.7,
+      "error_negative": 1.3,
+      "unit": "",
+      "value_text": "27.3+0.7-1.3",
+      "value_type": "V",
+      "limit_type": null
+     },
+     {
+      "year": 2021,
+      "value": 27.3,
+      "error_positive": 0.7,
+      "error_negative": 1.3,
+      "unit": "",
+      "value_text": "27.3+0.7-1.3",
+      "value_type": "V",
+      "limit_type": null
+     },
+     {
+      "year": 2022,
+      "value": 27.33,
+      "error_positive": 0.67,
+      "error_negative": 0.77,
+      "unit": "",
+      "value_text": "27.33+0.67-0.77",
+      "value_type": "V",
+      "limit_type": null
+     },
+     {
+      "year": 2023,
+      "value": 27.33,
+      "error_positive": 0.67,
+      "error_negative": 0.77,
+      "unit": "",
+      "value_text": "27.33+0.67-0.77",
+      "value_type": "V",
+      "limit_type": null
+     },
+     {
+      "year": 2024,
+      "value": 27.33,
+      "error_positive": 0.18,
+      "error_negative": 0.14,
+      "unit": "",
+      "value_text": "27.33+0.18-0.14",
+      "value_type": "V",
+      "limit_type": null
+     },
+     {
+      "year": 2025,
+      "value": 27.33,
+      "error_positive": 0.18,
+      "error_negative": 0.14,
+      "unit": "",
+      "value_text": "27.33+0.18-0.14",
+      "value_type": "V",
+      "limit_type": null
+     },
+     {
+      "year": 2026,
+      "value": 27.33,
+      "error_positive": 0.18,
+      "error_negative": 0.14,
+      "unit": "",
+      "value_text": "27.33+0.18-0.14",
+      "value_type": "V",
+      "limit_type": null
+     }
+    ],
+    "mass_width_file": []
+   }
+  },
+  {
+   "key": "b_over_s",
+   "name": "Bottom / strange quark mass",
+   "symbol": "m_b/m_s",
+   "category": "quark mass ratio",
+   "pdgid": "Q005A00",
+   "unit": "",
+   "series": {
+    "pdg_database": [
+     {
+      "year": 2019,
+      "value": 53.94,
+      "error_positive": 0.12,
+      "error_negative": 0.12,
+      "unit": "",
+      "value_text": "53.94+-0.12",
+      "value_type": "AC",
+      "limit_type": null
+     },
+     {
+      "year": 2020,
+      "value": 53.94,
+      "error_positive": 0.12,
+      "error_negative": 0.12,
+      "unit": "",
+      "value_text": "53.94+-0.12",
+      "value_type": "AC",
+      "limit_type": null
+     },
+     {
+      "year": 2021,
+      "value": 53.94,
+      "error_positive": 0.12,
+      "error_negative": 0.12,
+      "unit": "",
+      "value_text": "53.94+-0.12",
+      "value_type": "AC",
+      "limit_type": null
+     },
+     {
+      "year": 2022,
+      "value": 53.94,
+      "error_positive": 0.12,
+      "error_negative": 0.12,
+      "unit": "",
+      "value_text": "53.94+-0.12",
+      "value_type": "AC",
+      "limit_type": null
+     },
+     {
+      "year": 2023,
+      "value": 53.87683811928053,
+      "error_positive": 0.1172418913691991,
+      "error_negative": 0.1172418913691991,
+      "unit": "",
+      "value_text": "53.88+-0.12",
+      "value_type": "AC",
+      "limit_type": null
+     },
+     {
+      "year": 2024,
+      "value": 53.87683811928053,
+      "error_positive": 0.1172418913691991,
+      "error_negative": 0.1172418913691991,
+      "unit": "",
+      "value_text": "53.88+-0.12",
+      "value_type": "AC",
+      "limit_type": null
+     },
+     {
+      "year": 2025,
+      "value": 53.87683811928053,
+      "error_positive": 0.1172418913691991,
+      "error_negative": 0.1172418913691991,
+      "unit": "",
+      "value_text": "53.88+-0.12",
+      "value_type": "AC",
+      "limit_type": null
+     },
+     {
+      "year": 2026,
+      "value": 53.87683811928053,
+      "error_positive": 0.1172418913691991,
+      "error_negative": 0.1172418913691991,
+      "unit": "",
+      "value_text": "53.88+-0.12",
+      "value_type": "AC",
+      "limit_type": null
+     }
+    ],
+    "mass_width_file": []
    }
   },
   {
