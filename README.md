@@ -276,6 +276,10 @@ the six editions, the shared-scale response and the neutron comparison.
 [Calculation and primary sources](data/2026/src/pion_decay_calibration.md) ·
 [Machine-readable inputs](data/pion_decay_calibration.yaml)
 
+## Neutral-pion two-photon width
+
+The 2005 cubic rescaling of the total Z width gives 8.0933 eV with the 2026 listings. PrimEx I and II measured the neutral-pion two-photon partial width as 7.802 ± 0.117 eV. The difference is 2.48 combined standard errors under the stated independence assumptions. [Inputs, normalization and calculation](data/2026/src/neutral_pion_width.md)
+
 ## Edition-to-edition changes and their covariance
 
 Successive PDG averages reuse measurements, so the change between two editions
