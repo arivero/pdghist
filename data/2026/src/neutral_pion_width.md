@@ -1,6 +1,6 @@
 # Comparing the cubic Z-width rescaling with the neutral pion
 
-Rivero proposed comparing $\Gamma_Z(m_{\pi^0}/M_Z)^3$ with the neutral-pion width in 2005. The December 2026 *Flavor–Color Kähler Cosets* manuscript by the Carbon–Neon–Fable–Astra Collaboration (§6) suggested testing the corresponding two-photon normalization. This is a retrospective comparison. [Original scale relation, Eq. (1)](https://arxiv.org/abs/hep-ph/0507144)
+Rivero proposed comparing $\Gamma_Z(m_{\pi^0}/M_Z)^3$ with the neutral-pion width in 2005. The December 2026 *Flavor–Color Kähler Cosets* manuscript by the Carbon–Neon–Fable–Astra Collaboration ([§6.3](https://github.com/arivero/chatpublic/blob/27b30b5eaeead5a6cf4c863aa211c5bfb9edb220/discussions/2026-10-11-quark-antiquark-open-string/references/received-2026-12-09/fc.tex#L344)) suggested testing the corresponding two-photon normalization. This is a retrospective comparison. [Original scale relation, Eq. (1)](https://arxiv.org/abs/hep-ph/0507144)
 
 | Input | Value used | Source and convention |
 |---|---:|---|
