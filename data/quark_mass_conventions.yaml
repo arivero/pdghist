@@ -1,0 +1,255 @@
+# Scale and scheme of the d-, s- and b-quark masses in each PDG edition.
+# Used to label the listing-value series of the inverse (d, s, b) Koide tuple
+# on docs/predictions.html (issue #4). Each entry quotes the QUARKS headnote of
+# the Summary Table that the edition's web page serves (1992: the footnotes of the
+# Quark Table). MS-bar is written for the overlined MS of the source. Read on
+# 2026-12-16; the PDFs are not stored here.
+editions:
+  - edition: 1992
+    tables_edition: 1992
+    light: {scheme: "not stated", scale: "not stated"}
+    bottom: "potential-model mass"
+    quote_light: "The masses that enter a QCD Lagrangian are \"running\" masses and depend on scale and renormalization scheme."
+    quote_bottom: "They correspond to potential model masses and not to \"running\" masses."
+    source: "https://pdg.lbl.gov/rpp-archive/files/PhysRevD.45.S1.pdf"
+    locator: "PDF p. 20, Quark Table introduction (light masses); PDF p. 21, footnote [h] (b mass)"
+  - edition: 1994
+    tables_edition: 1994
+    light: {scheme: "MS-bar", scale: "about 1 GeV"}
+    bottom: "MS-bar running mass, scale not stated"
+    quote_light: "in a mass-independent subtraction scheme such as MS-bar at a scale mu ~ 1 GeV."
+    quote_bottom: "They are the \"running\" masses in the MS-bar scheme."
+    source: "https://pdg.lbl.gov/rpp-archive/files/PhysRevD.50.1173.pdf"
+    locator: "p. 1195 (PDF p. 25), QUARKS headnote"
+  - edition: 1996
+    tables_edition: 1996
+    light: {scheme: "MS-bar", scale: "about 1 GeV"}
+    bottom: "MS-bar running mass, scale not stated"
+    quote_light: "in a mass-independent subtraction scheme such as MS-bar at a scale mu ~ 1 GeV."
+    quote_bottom: "They are the \"running\" masses in the MS-bar scheme."
+    source: "https://pdg.lbl.gov/1996/www_3qtab.ps"
+    locator: "QUARKS headnote"
+  - edition: 1997
+    tables_edition: 1996
+    light: {scheme: "MS-bar", scale: "about 1 GeV"}
+    bottom: "MS-bar running mass, scale not stated"
+    quote_light: "in a mass-independent subtraction scheme such as MS-bar at a scale mu ~ 1 GeV."
+    quote_bottom: "They are the \"running\" masses in the MS-bar scheme."
+    source: "https://pdg.lbl.gov/1996/www_3qtab.ps"
+    locator: "QUARKS headnote; the 1997 edition page links the 1996 Summary Tables"
+  - edition: 1998
+    tables_edition: 1998
+    light: {scheme: "MS-bar", scale: "about 2 GeV"}
+    bottom: "MS-bar running mass, scale not stated"
+    quote_light: "in a mass-independent subtraction scheme such as MS-bar at a scale mu ~ 2 GeV."
+    quote_bottom: "They are the \"running\" masses in the MS-bar scheme."
+    source: "https://pdg.lbl.gov/1998/sumtab/03qw.pdf"
+    locator: "p. 1, QUARKS headnote"
+  - edition: 2000
+    tables_edition: 2000
+    light: {scheme: "MS-bar", scale: "about 2 GeV"}
+    bottom: "MS-bar running mass, scale not stated"
+    quote_light: "in a mass-independent subtraction scheme such as MS-bar at a scale mu ~ 2 GeV."
+    quote_bottom: "They are the \"running\" masses in the MS-bar scheme."
+    source: "https://pdg.lbl.gov/2000/qxxx.pdf"
+    locator: "p. 1, QUARKS headnote"
+  - edition: 2002
+    tables_edition: 2002
+    light: {scheme: "MS-bar", scale: "about 2 GeV"}
+    bottom: "MS-bar running mass, scale not stated"
+    quote_light: "in a mass-independent subtraction scheme such as MS-bar at a scale mu ~ 2 GeV."
+    quote_bottom: "They are the \"running\" masses in the MS-bar scheme."
+    source: "https://pdg.lbl.gov/2002/qxxx.pdf"
+    locator: "p. 1, QUARKS headnote"
+  - edition: 2003
+    tables_edition: 2002
+    light: {scheme: "MS-bar", scale: "about 2 GeV"}
+    bottom: "MS-bar running mass, scale not stated"
+    quote_light: "in a mass-independent subtraction scheme such as MS-bar at a scale mu ~ 2 GeV."
+    quote_bottom: "They are the \"running\" masses in the MS-bar scheme."
+    source: "https://pdg.lbl.gov/2002/qxxx.pdf"
+    locator: "p. 1, QUARKS headnote; the 2003 edition page links the 2002 Summary Tables"
+  - edition: 2004
+    tables_edition: 2004
+    light: {scheme: "MS-bar", scale: "about 2 GeV"}
+    bottom: "MS-bar running mass, scale not stated (1S mass also quoted; pdghist uses the MS-bar entry)"
+    quote_light: "in a mass-independent subtraction scheme such as MS-bar at a scale mu ~ 2 GeV."
+    quote_bottom: "The c- and b-quark masses are the \"running\" masses in the MS-bar scheme. For the b-quark we also quote the 1S mass."
+    source: "https://pdg.lbl.gov/2004/tables/qxxx.pdf"
+    locator: "p. 1, QUARKS headnote"
+  - edition: 2005
+    tables_edition: 2005
+    light: {scheme: "MS-bar", scale: "about 2 GeV"}
+    bottom: "MS-bar running mass, scale not stated (1S mass also quoted; pdghist uses the MS-bar entry)"
+    quote_light: "in a mass-independent subtraction scheme such as MS-bar at a scale mu ~ 2 GeV."
+    quote_bottom: "The c- and b-quark masses are the \"running\" masses in the MS-bar scheme. For the b-quark we also quote the 1S mass."
+    source: "https://pdg.lbl.gov/2005/tables/qxxx.pdf"
+    locator: "p. 1, QUARKS headnote"
+  - edition: 2006
+    tables_edition: 2006
+    light: {scheme: "MS-bar", scale: "about 2 GeV"}
+    bottom: "MS-bar running mass, scale not stated (1S mass also quoted; pdghist uses the MS-bar entry)"
+    quote_light: "in a mass-independent subtraction scheme such as MS-bar at a scale mu ~ 2 GeV."
+    quote_bottom: "The c- and b-quark masses are the \"running\" masses in the MS-bar scheme. For the b-quark we also quote the 1S mass."
+    source: "https://pdg.lbl.gov/2006/tables/qxxx.pdf"
+    locator: "p. 1, QUARKS headnote"
+  - edition: 2007
+    tables_edition: 2007
+    light: {scheme: "MS-bar", scale: "about 2 GeV"}
+    bottom: "MS-bar running mass, scale not stated (1S mass also quoted; pdghist uses the MS-bar entry)"
+    quote_light: "in a mass-independent subtraction scheme such as MS-bar at a scale mu ~ 2 GeV."
+    quote_bottom: "The c- and b-quark masses are the \"running\" masses in the MS-bar scheme. For the b-quark we also quote the 1S mass."
+    source: "https://pdg.lbl.gov/2007/tables/qxxx.pdf"
+    locator: "p. 1, QUARKS headnote"
+  - edition: 2008
+    tables_edition: 2008
+    light: {scheme: "MS-bar", scale: "about 2 GeV"}
+    bottom: "MS-bar running mass, scale not stated (1S mass also quoted; pdghist uses the MS-bar entry)"
+    quote_light: "in a mass-independent subtraction scheme such as MS-bar at a scale mu ~ 2 GeV."
+    quote_bottom: "The c- and b-quark masses are the \"running\" masses in the MS-bar scheme. For the b-quark we also quote the 1S mass."
+    source: "https://pdg.lbl.gov/2008/tables/rpp2008-sum-quarks.pdf"
+    locator: "p. 1, QUARKS headnote"
+  - edition: 2009
+    tables_edition: 2009
+    light: {scheme: "MS-bar", scale: "about 2 GeV"}
+    bottom: "MS-bar running mass, scale not stated (1S mass also quoted; pdghist uses the MS-bar entry)"
+    quote_light: "in a mass-independent subtraction scheme such as MS-bar at a scale mu ~ 2 GeV."
+    quote_bottom: "The c- and b-quark masses are the \"running\" masses in the MS-bar scheme. For the b-quark we also quote the 1S mass."
+    source: "https://pdg.lbl.gov/2009/tables/rpp2009-sum-quarks.pdf"
+    locator: "p. 1, QUARKS headnote"
+  - edition: 2010
+    tables_edition: 2010
+    light: {scheme: "MS-bar", scale: "about 2 GeV"}
+    bottom: "MS-bar running mass, scale not stated (1S mass also quoted; pdghist uses the MS-bar entry)"
+    quote_light: "in a mass-independent subtraction scheme such as MS-bar at a scale mu ~ 2 GeV."
+    quote_bottom: "The c- and b-quark masses are the \"running\" masses in the MS-bar scheme. For the b-quark we also quote the 1S mass."
+    source: "https://pdg.lbl.gov/2010/tables/rpp2010-sum-quarks.pdf"
+    locator: "p. 1, QUARKS headnote"
+  - edition: 2011
+    tables_edition: 2011
+    light: {scheme: "MS-bar", scale: "about 2 GeV"}
+    bottom: "MS-bar running mass, scale not stated (1S mass also quoted; pdghist uses the MS-bar entry)"
+    quote_light: "in a mass-independent subtraction scheme such as MS-bar at a scale mu ~ 2 GeV."
+    quote_bottom: "The c- and b-quark masses are the \"running\" masses in the MS-bar scheme. For the b-quark we also quote the 1S mass."
+    source: "https://pdg.lbl.gov/2011/tables/rpp2011-sum-quarks.pdf"
+    locator: "p. 1, QUARKS headnote"
+  - edition: 2012
+    tables_edition: 2012
+    light: {scheme: "MS-bar", scale: "about 2 GeV"}
+    bottom: "MS-bar running mass, scale not stated (1S mass also quoted; pdghist uses the MS-bar entry)"
+    quote_light: "in a mass-independent subtraction scheme such as MS-bar at a scale mu ~ 2 GeV."
+    quote_bottom: "The c- and b-quark masses are the \"running\" masses in the MS-bar scheme. For the b-quark we also quote the 1S mass."
+    source: "https://pdg.lbl.gov/2012/tables/rpp2012-sum-quarks.pdf"
+    locator: "p. 1, QUARKS headnote"
+  - edition: 2013
+    tables_edition: 2013
+    light: {scheme: "MS-bar", scale: "about 2 GeV"}
+    bottom: "MS-bar running mass, scale not stated (1S mass also quoted; pdghist uses the MS-bar entry)"
+    quote_light: "in a mass-independent subtraction scheme such as MS-bar at a scale mu ~ 2 GeV."
+    quote_bottom: "The c- and b-quark masses are the \"running\" masses in the MS-bar scheme. For the b-quark we also quote the 1S mass."
+    source: "https://pdg.lbl.gov/2013/tables/rpp2013-sum-quarks.pdf"
+    locator: "p. 1, QUARKS headnote"
+  - edition: 2014
+    tables_edition: 2014
+    light: {scheme: "MS-bar", scale: "about 2 GeV"}
+    bottom: "MS-bar running mass, scale not stated (1S mass also quoted; pdghist uses the MS-bar entry)"
+    quote_light: "in a mass-independent subtraction scheme such as MS-bar at a scale mu ~ 2 GeV."
+    quote_bottom: "The c- and b-quark masses are the \"running\" masses in the MS-bar scheme. For the b-quark we also quote the 1S mass."
+    source: "https://pdg.lbl.gov/2014/tables/rpp2014-sum-quarks.pdf"
+    locator: "p. 1, QUARKS headnote"
+  - edition: 2015
+    tables_edition: 2015
+    light: {scheme: "MS-bar", scale: "about 2 GeV"}
+    bottom: "MS-bar running mass, scale not stated (1S mass also quoted; pdghist uses the MS-bar entry)"
+    quote_light: "in a mass-independent subtraction scheme such as MS-bar at a scale mu ~ 2 GeV."
+    quote_bottom: "The c- and b-quark masses are the \"running\" masses in the MS-bar scheme. For the b-quark we also quote the 1S mass."
+    source: "https://pdg.lbl.gov/2015/tables/rpp2015-sum-quarks.pdf"
+    locator: "p. 1, QUARKS headnote"
+  - edition: 2016
+    tables_edition: 2016
+    light: {scheme: "MS-bar", scale: "about 2 GeV"}
+    bottom: "MS-bar running mass, scale not stated (1S mass also quoted; pdghist uses the MS-bar entry)"
+    quote_light: "in a mass-independent subtraction scheme such as MS-bar at a scale mu ~ 2 GeV."
+    quote_bottom: "The c- and b-quark masses are the \"running\" masses in the MS-bar scheme. For the b-quark we also quote the 1S mass."
+    source: "https://pdg.lbl.gov/2016/tables/rpp2016-sum-quarks.pdf"
+    locator: "p. 1, QUARKS headnote"
+  - edition: 2017
+    tables_edition: 2017
+    light: {scheme: "MS-bar", scale: "about 2 GeV"}
+    bottom: "MS-bar running mass, scale not stated (1S mass also quoted; pdghist uses the MS-bar entry)"
+    quote_light: "in a mass-independent subtraction scheme such as MS-bar at a scale mu ~ 2 GeV."
+    quote_bottom: "The c- and b-quark masses are the \"running\" masses in the MS-bar scheme. For the b-quark we also quote the 1S mass."
+    source: "https://pdg.lbl.gov/2017/tables/rpp2017-sum-quarks.pdf"
+    locator: "p. 1, QUARKS headnote"
+  - edition: 2018
+    tables_edition: 2018
+    light: {scheme: "MS-bar", scale: "about 2 GeV"}
+    bottom: "MS-bar running mass, scale not stated (1S mass also quoted; pdghist uses the MS-bar entry)"
+    quote_light: "in a mass-independent subtraction scheme such as MS-bar at a scale mu ~ 2 GeV."
+    quote_bottom: "The c- and b-quark masses are the \"running\" masses in the MS-bar scheme. For the b-quark we also quote the 1S mass."
+    source: "https://pdg.lbl.gov/2018/tables/rpp2018-sum-quarks.pdf"
+    locator: "p. 1, QUARKS headnote"
+  - edition: 2019
+    tables_edition: 2019
+    light: {scheme: "MS-bar", scale: "about 2 GeV"}
+    bottom: "MS-bar running mass, scale not stated"
+    quote_light: "in a mass-independent subtraction scheme such as MS-bar at a scale mu ~ 2 GeV."
+    quote_bottom: "The c- and b-quark masses are the \"running\" masses in the MS-bar scheme."
+    source: "https://pdg.lbl.gov/2019/tables/rpp2019-sum-quarks.pdf"
+    locator: "p. 1, QUARKS headnote"
+  - edition: 2020
+    tables_edition: 2020
+    light: {scheme: "MS-bar", scale: "about 2 GeV"}
+    bottom: "MS-bar running mass, scale not stated"
+    quote_light: "in a mass-independent subtraction scheme such as MS-bar at a scale mu ~ 2 GeV."
+    quote_bottom: "The c- and b-quark masses are the \"running\" masses in the MS-bar scheme."
+    source: "https://pdg.lbl.gov/2020/tables/rpp2020-sum-quarks.pdf"
+    locator: "p. 1, QUARKS headnote"
+  - edition: 2021
+    tables_edition: 2021
+    light: {scheme: "MS-bar", scale: "about 2 GeV"}
+    bottom: "MS-bar running mass, scale not stated"
+    quote_light: "in a mass-independent subtraction scheme such as MS-bar at a scale mu ~ 2 GeV."
+    quote_bottom: "The c- and b-quark masses are the \"running\" masses in the MS-bar scheme."
+    source: "https://pdg.lbl.gov/2021/tables/rpp2021-sum-quarks.pdf"
+    locator: "p. 1, QUARKS headnote"
+  - edition: 2022
+    tables_edition: 2022
+    light: {scheme: "MS-bar", scale: "2 GeV"}
+    bottom: "MS-bar mass at mu = m_b"
+    quote_light: "The u-, d-, and s-quark masses are the MS-bar masses at the scale mu = 2 GeV."
+    quote_bottom: "The c- and b-quark masses are the MS-bar masses renormalized at the MS-bar mass, i.e. m = m(mu = m)."
+    source: "https://pdg.lbl.gov/2022/tables/rpp2022-sum-quarks.pdf"
+    locator: "p. 1, QUARKS headnote"
+  - edition: 2023
+    tables_edition: 2023
+    light: {scheme: "MS-bar", scale: "2 GeV"}
+    bottom: "MS-bar mass at mu = m_b"
+    quote_light: "The u-, d-, and s-quark masses are the MS-bar masses at the scale mu = 2 GeV."
+    quote_bottom: "The c- and b-quark masses are the MS-bar masses renormalized at the MS-bar mass, i.e. m = m(mu = m)."
+    source: "https://pdg.lbl.gov/2023/tables/rpp2023-sum-quarks.pdf"
+    locator: "p. 1, QUARKS headnote"
+  - edition: 2024
+    tables_edition: 2024
+    light: {scheme: "MS-bar", scale: "2 GeV"}
+    bottom: "MS-bar mass at mu = m_b"
+    quote_light: "The u-, d-, and s-quark masses are the MS-bar masses at the scale mu = 2 GeV."
+    quote_bottom: "The c- and b-quark masses are the MS-bar masses renormalized at the MS-bar mass, i.e. m = m(mu = m)."
+    source: "https://pdg.lbl.gov/2024/tables/rpp2024-sum-quarks.pdf"
+    locator: "p. 1, QUARKS headnote"
+  - edition: 2025
+    tables_edition: 2025
+    light: {scheme: "MS-bar", scale: "2 GeV"}
+    bottom: "MS-bar mass at mu = m_b"
+    quote_light: "The u-, d-, and s-quark masses are the MS-bar masses at the scale mu = 2 GeV."
+    quote_bottom: "The c- and b-quark masses are the MS-bar masses renormalized at the MS-bar mass, i.e. m = m(mu = m)."
+    source: "https://pdg.lbl.gov/2025/tables/rpp2025-sum-quarks.pdf"
+    locator: "p. 1, QUARKS headnote"
+  - edition: 2026
+    tables_edition: 2026
+    light: {scheme: "MS-bar", scale: "2 GeV"}
+    bottom: "MS-bar mass at mu = m_b"
+    quote_light: "The u-, d-, and s-quark masses are the MS-bar masses at the scale mu = 2 GeV."
+    quote_bottom: "The c- and b-quark masses are the MS-bar masses renormalized at the MS-bar mass, i.e. m = m(mu = m)."
+    source: "https://pdg.lbl.gov/2026/tables/rpp2026-sum-quarks.pdf"
+    locator: "p. 1, QUARKS headnote"

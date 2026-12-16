@@ -63,16 +63,43 @@
   <a href="https://pdg.lbl.gov/2026/listings/rpp2026-list-b-quark.pdf">PDG bottom listing</a> ·
   <a href="https://arxiv.org/abs/1802.04248">Lattice ratio, Eq. (5.7)</a></p>
 
+  <p class="tagline">The listing-value row changes convention between editions.
+  The table gives the scale and scheme that each edition's quark Summary Table
+  attaches to the three masses; hover for the quoted headnote, and each edition
+  number links to the table read. The 1996&rarr;1998 step moves the light masses
+  from about 1 GeV to about 2 GeV, and the 1992&rarr;1994 step replaces a
+  potential-model b mass by the MS-bar running mass. Such steps change the listed
+  K⁻¹ without a change of the measurements.
+  <a href="https://github.com/arivero/pdghist/blob/master/data/quark_mass_conventions.yaml">Convention record</a></p>
+  <table class="pred-table">
+    <thead><tr>
+      <th>editions</th>
+      <th>m_d, m_s</th>
+      <th>m_b</th>
+      <th>Summary Table read</th>
+    </tr></thead>
+    <tbody id="convention-tbody"></tbody>
+  </table>
+
   <p class="tagline">On the published SMDR central trajectory, the inverse ratio
   crosses 2/3 near 280 TeV. Its change from the Z mass to the Planck scale is
-  0.32% of 2/3. The reference input uncertainty above is 0.26% of 2/3.
+  0.32% of 2/3. The reference input uncertainty above is 0.26% of 2/3. With the
+  full correlation matrix of the 2018 lattice ratios it is 0.13%
+  (K⁻¹ = 0.6671065 ± 0.0008737).
   The horizontal band below spans the light ratios required when the relation
   is imposed at different scales. The required ratios are 19.694 at the low-scale
   lattice input, 19.733 at the Z mass, 19.894 at 280 TeV, and 20.141 at
   1.22 × 10<sup>19</sup> GeV. Its endpoints represent different hypotheses.
+  The low-scale value was registered on 9 December 2026 as
+  m<sub>s</sub>/m<sub>d</sub> = 19.6944 ± 0.0061. The same 2018 lattice table
+  gives m<sub>s</sub>/m<sub>d</sub> = 19.7786 ± 0.1658 and the inverse phase
+  δ<sub>d</sub> = 0.19051 ± 0.00089 rad, a check at 0.50σ made before the
+  registration. The held-out comparison is the next isospin-breaking lattice
+  determination of m<sub>s</sub>/m<sub>d</sub>.
   The points show same-edition strange/down mass ratios with the upper covariance
   envelope. The PDG separately lists a range, 17–22 in 2026.
-  <a href="https://github.com/arivero/physres2/issues/4">Scale hypotheses and registration</a> ·
+  <a href="https://github.com/arivero/physres2/blob/9d11ad25de7e6df8e44d153229666c69088eca00/results/inverse-down-registration/README.md">Registration record</a> ·
+  <a href="https://github.com/arivero/physres2/issues/4">Scale hypotheses</a> ·
   <a href="https://github.com/arivero/physres2/blob/4384d8fb1c44489a8c24239510f0c1f87cdaa8ff/calculations/inverse_koide_ratio.py">Joint lattice covariance calculation</a> ·
   <a href="index.html#cat-quark-mass-ratio">Four listed quark-ratio histories</a></p>
   <div id="light-ratio-band" class="card"><h3>Strange/down mass ratio by edition</h3></div>

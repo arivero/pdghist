@@ -33,3 +33,17 @@ const sd = data.quantities.find(q => q.key === "s_over_d").series.pdg_database.f
 assert.equal(sd.limit_type, "R");
 assert.equal(sd.value_text, "17 -- 22");
 console.log(`2026 common-scale K = ${p.K.toFixed(7)}, upper sigma = ${p.sigma.toFixed(7)}`);
+
+// Convention epochs of the listing-value inputs (data/quark_mass_conventions.yaml).
+const epochs = evaluate("conventionEpochs(data.quark_mass_conventions)");
+assert.deepEqual(JSON.parse(JSON.stringify(epochs.map(e => [e.from, e.to]))),
+  [[1992, 1992], [1994, 1997], [1998, 2003], [2004, 2018], [2019, 2021], [2022, 2026]]);
+const at = y => epochs.find(e => e.editions.includes(y));
+assert.equal(at(1996).light.scale, "about 1 GeV");
+assert.equal(at(1998).light.scale, "about 2 GeV");
+assert.equal(at(2026).light.scale, "2 GeV");
+assert.equal(at(1992).bottom, "potential-model mass");
+assert.equal(at(2026).bottom, "MS-bar mass at mu = m_b");
+const listedYears = listed.map(row => row.year);
+assert.ok(listedYears.every(y => at(y)), "every listing-value edition has a convention");
+console.log(`${epochs.length} convention epochs over ${listedYears.length} listing-value editions`);

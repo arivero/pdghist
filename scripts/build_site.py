@@ -598,6 +598,8 @@ def build(cov_config=None):
                                   "inputs, covariance modes, W-Z covariance)",
         },
         "covariance_models": MODEL_TEXT,
+        "quark_mass_conventions": load_yaml(
+            os.path.join(DATA, "quark_mass_conventions.yaml"))["editions"],
         "categories": sorted({q["category"] for q in quantities}),
         "quantities": quantities,
     }

@@ -402,6 +402,50 @@ function renderKoidePlots(tuples, quantities) {
   }
 }
 
+// Group consecutive editions whose d-, s- and b-quark masses share one
+// scale and scheme convention (data/quark_mass_conventions.yaml).
+function conventionEpochs(conventions) {
+  const epochs = [];
+  for (const c of (conventions || []).slice().sort((a, b) => a.edition - b.edition)) {
+    const key = `${c.light.scheme}|${c.light.scale}|${c.bottom}`;
+    const last = epochs[epochs.length - 1];
+    if (last && last.key === key) {
+      last.to = c.edition;
+      last.editions.push(c.edition);
+      last.sources.push({ edition: c.edition, url: c.source, locator: c.locator });
+    } else {
+      epochs.push({ key, from: c.edition, to: c.edition, editions: [c.edition],
+        light: c.light, bottom: c.bottom, quoteLight: c.quote_light,
+        quoteBottom: c.quote_bottom,
+        sources: [{ edition: c.edition, url: c.source, locator: c.locator }] });
+    }
+  }
+  return epochs;
+}
+
+function escapeAttr(text) {
+  return String(text).replace(/&/g, "&amp;").replace(/"/g, "&quot;")
+    .replace(/</g, "&lt;");
+}
+
+function renderConventionTable(conventions) {
+  const tbody = document.getElementById("convention-tbody");
+  if (!tbody) return;
+  tbody.innerHTML = "";
+  for (const e of conventionEpochs(conventions)) {
+    const span = e.from === e.to ? `${e.from}` : `${e.from}–${e.to}`;
+    const links = e.sources.map(s =>
+      `<a href="${escapeAttr(s.url)}" title="${escapeAttr(s.locator)}">${s.edition}</a>`).join(" ");
+    const tr = document.createElement("tr");
+    tr.innerHTML =
+      `<td>${span}</td>` +
+      `<td><span title="${escapeAttr(e.quoteLight)}">${e.light.scheme === "not stated" ? "scheme and scale not stated" : `${e.light.scheme}, ${e.light.scale}`}</span></td>` +
+      `<td><span title="${escapeAttr(e.quoteBottom)}">${e.bottom}</span></td>` +
+      `<td>${links}</td>`;
+    tbody.appendChild(tr);
+  }
+}
+
 // Poincare-Casimir quartic slots (a, b, c, d label them)
 const CASIMIR_SLOTS = [
   { slot: "(1, +)", label: "M_Z",   r: 1.0,        sign: 0, name: "Z_mass" },
@@ -463,6 +507,7 @@ fetch("data.json", { cache: "no-store" })
     document.getElementById("light-ratio-band").appendChild(renderKoidePlot({
       band: [19.69448, 20.141], axisLabel: "m_s/m_d", targetLabel: "registered scale band"
     }, lightHistory));
+    renderConventionTable(data.quark_mass_conventions);
     renderCasimirTable(data.quantities);
   })
   .catch(err => {

@@ -53,6 +53,7 @@ data/
   quantities.yaml      catalogue of tracked quantities + their PDG Identifiers
   history_covariance.yaml  edition inputs, covariance modes and W-Z covariance for the history diagnostics
   decay_inputs/        2025 and 2026 decay and mass-response inputs, their diff and later updates
+  quark_mass_conventions.yaml  scale and scheme of the d, s, b masses in each edition, quoted from its quark Summary Table
   <year>/
     summary.yaml       SM parameter values for that PDG edition  (from the database)
     masses.yaml        particle masses/widths parsed from that year's mass_width file
