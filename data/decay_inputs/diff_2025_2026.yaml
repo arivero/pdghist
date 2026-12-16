@@ -1,0 +1,20 @@
+from: 2025
+to: 2026
+note: display strings and limits that differ between the two editions; identical entries are omitted
+compared: 37
+changes:
+- quantity: B_plus.mean_life
+  '2025': (1638+-4)E-3 x 10^-12 s
+  '2026': (1637+-4)E-3 x 10^-12 s
+- quantity: e.mass
+  '2025': 0.51099895000+-0.00000000015
+  '2026': 0.51099895069+-0.00000000016
+- quantity: n.mass
+  '2025': 939.5654205+-0.0000005
+  '2026': 939.5654219+-0.0000005
+- quantity: n.mean_life
+  '2025': 878.4+-0.5 s
+  '2026': 878.3+-0.4 s
+- quantity: p.mass
+  '2025': 938.27208816+-0.00000029
+  '2026': 938.27208943+-0.00000029

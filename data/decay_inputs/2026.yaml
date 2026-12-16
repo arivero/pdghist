@@ -1,0 +1,754 @@
+edition: 2026
+source:
+  file: pdgall-2026.0.sqlite
+  data_release: 2026-05-30 13:41:24 PDT
+  citation: F. Takahashi <i>et al.</i> (Particle Data Group), Int. J. Mod. Phys. A 41, 2630011 (2026)
+  api: https://pdgapi.lbl.gov/
+conventions:
+  hbar_GeV_s: 6.582119569e-25
+  year_s: 31557600.0
+  width: Gamma = hbar/tau; a partial-lifetime limit tau/B > T gives Gamma_i < hbar/T; a branching-fraction
+    limit B < b gives Gamma_i < b hbar/tau_parent at the central tau_parent
+particles:
+  p:
+    pdg_particle: S016
+    kind: baryon
+    content: uud
+    charge: 1
+    mass_definition: physical mass of the listed state (PDG summary table)
+    mass:
+      pdgid: S016M
+      unit: MeV
+      display: 938.27208943+-0.00000029
+      display_power_of_ten: 0
+      value_type: V
+      value_unrounded: 938.27208943
+      value: 938.27208943
+      error_positive: 2.9e-07
+      error_negative: 2.9e-07
+      comment: 2022 CODATA
+    mass_GeV: 0.9382720894300001
+    mass_error_GeV: 2.9e-10
+    mean_life:
+      pdgid: S016T
+      unit: years
+      display: '>9E29'
+      display_power_of_ten: 0
+      value_type: L
+      value_unrounded: 9.0e+29
+      value: 9.0e+29
+      limit_type: L
+      confidence_level: 90.0
+    total_width_upper_GeV: 2.317497587832337e-62
+  n:
+    pdg_particle: S017
+    kind: baryon
+    content: udd
+    charge: 0
+    mass_definition: physical mass of the listed state (PDG summary table)
+    mass:
+      pdgid: S017M
+      unit: MeV
+      display: 939.5654219+-0.0000005
+      display_power_of_ten: 0
+      value_type: AC
+      value_unrounded: 939.56542194
+      value: 939.5654219
+      error_positive: 5.0e-07
+      error_negative: 5.0e-07
+    mass_GeV: 0.9395654219
+    mass_error_GeV: 4.999999999999999e-10
+    mean_life:
+      pdgid: S017T
+      unit: s
+      display: 878.3+-0.4
+      display_power_of_ten: 0
+      value_type: AC
+      value_unrounded: 878.347449550673
+      value: 878.3
+      error_positive: 0.4
+      error_negative: 0.4
+    total_width_GeV: 7.4941586804053285e-28
+    total_width_error_plus_GeV: 3.4145842033968134e-31
+    total_width_error_minus_GeV: 3.4114754434525687e-31
+  Lambda:
+    pdg_particle: S018
+    kind: baryon
+    content: uds, I=0
+    charge: 0
+    mass_definition: physical mass of the listed state (PDG summary table)
+    mass:
+      pdgid: S018M
+      unit: MeV
+      display: 1115.683+-0.006
+      display_power_of_ten: 0
+      value_type: FC
+      value_unrounded: 1115.683138712051
+      value: 1115.683
+      error_positive: 0.006
+      error_negative: 0.006
+    mass_GeV: 1.115683
+    mass_error_GeV: 6.0e-06
+    mean_life:
+      pdgid: S018T
+      unit: s
+      display: 2.617+-0.010
+      display_power_of_ten: -10
+      value_type: AC
+      value_unrounded: 2.616647748955701e-10
+      value: 2.617e-10
+      error_positive: 1.0e-12
+      error_negative: 1.0e-12
+    total_width_GeV: 2.515139307986244e-15
+    total_width_error_plus_GeV: 9.647638312183282e-18
+    total_width_error_minus_GeV: 9.574188458265147e-18
+  Sigma0:
+    pdg_particle: S021
+    kind: baryon
+    content: uds, I=1
+    charge: 0
+    mass_definition: physical mass of the listed state (PDG summary table)
+    mass:
+      pdgid: S021M
+      unit: MeV
+      display: 1192.642+-0.024
+      display_power_of_ten: 0
+      value_type: FC
+      value_unrounded: 1192.641932369825
+      value: 1192.642
+      error_positive: 0.024
+      error_negative: 0.024
+    mass_GeV: 1.192642
+    mass_error_GeV: 2.4e-05
+    mean_life:
+      pdgid: S021T
+      unit: s
+      display: 7.4+-0.7
+      display_power_of_ten: -20
+      value_type: V
+      value_unrounded: 7.4e-20
+      value: 7.4e-20
+      error_positive: 7.0e-21
+      error_negative: 7.0e-21
+      comment: Using moment(Sigma Lambda) (see the above note).
+    total_width_GeV: 8.894756174324323e-06
+    total_width_error_plus_GeV: 9.29302883884632e-07
+    total_width_error_minus_GeV: 7.686826323490153e-07
+  pi_plus:
+    pdg_particle: S008
+    kind: meson
+    content: u dbar (pi+)
+    charge: 1
+    mass_definition: physical mass of the listed state (PDG summary table)
+    mass:
+      pdgid: S008M
+      unit: MeV
+      display: 139.57039+-0.00018
+      display_power_of_ten: 0
+      value_type: FC
+      value_unrounded: 139.5703909836813
+      value: 139.57039
+      error_positive: 0.00018
+      error_negative: 0.00018
+    mass_GeV: 0.13957039000000002
+    mass_error_GeV: 1.8000000000000002e-07
+    mean_life:
+      pdgid: S008T
+      unit: s
+      display: 2.6033+-0.0005
+      display_power_of_ten: -8
+      value_type: AC
+      value_unrounded: 2.603313199949126e-08
+      value: 2.6033e-08
+      error_positive: 5.0e-12
+      error_negative: 5.0e-12
+    total_width_GeV: 2.528375357815081e-17
+    total_width_error_plus_GeV: 4.857029656165766e-21
+    total_width_error_minus_GeV: 4.855164294138924e-21
+  pi0:
+    pdg_particle: S009
+    kind: meson
+    content: (u ubar - d dbar)/sqrt2
+    charge: 0
+    mass_definition: physical mass of the listed state (PDG summary table)
+    mass:
+      pdgid: S009M
+      unit: MeV
+      display: 134.9768+-0.0005
+      display_power_of_ten: 0
+      value_type: FC
+      value_unrounded: 134.9768277676847
+      value: 134.9768
+      error_positive: 0.0005
+      error_negative: 0.0005
+    mass_GeV: 0.1349768
+    mass_error_GeV: 5.0e-07
+    mean_life:
+      pdgid: S009T
+      unit: s
+      display: 8.43+-0.13
+      display_power_of_ten: -17
+      value_type: AC
+      value_unrounded: 8.425512205250367e-17
+      value: 8.43e-17
+      error_positive: 1.3e-18
+      error_negative: 1.3e-18
+    total_width_GeV: 7.807971018979833e-09
+    total_width_error_plus_GeV: 1.2229352198402244e-10
+    total_width_error_minus_GeV: 1.1857899912002118e-10
+  K_plus:
+    pdg_particle: S010
+    kind: meson
+    content: u sbar (K+)
+    charge: 1
+    mass_definition: physical mass of the listed state (PDG summary table)
+    mass:
+      pdgid: S010M
+      unit: MeV
+      display: 493.677+-0.015
+      display_power_of_ten: 0
+      value_type: FC
+      value_unrounded: 493.6765994580406
+      value: 493.677
+      error_positive: 0.015
+      error_negative: 0.015
+    mass_GeV: 0.49367700000000003
+    mass_error_GeV: 1.4999999999999999e-05
+    mean_life:
+      pdgid: S010T
+      unit: s
+      display: 1.2380+-0.0020
+      display_power_of_ten: -8
+      value_type: FC
+      value_unrounded: 1.237976028279926e-08
+      value: 1.238e-08
+      error_positive: 2.0e-11
+      error_negative: 2.0e-11
+    total_width_GeV: 5.316736323909531e-17
+    total_width_error_plus_GeV: 8.603133210208993e-20
+    total_width_error_minus_GeV: 8.575381167596109e-20
+  B_plus:
+    pdg_particle: S041
+    kind: meson
+    content: u bbar (B+), a charged bottom meson
+    charge: 1
+    mass_definition: physical mass of the listed state (PDG summary table)
+    mass:
+      pdgid: S041M
+      unit: MeV
+      display: 5279.41+-0.07
+      display_power_of_ten: 0
+      value_type: FC
+      value_unrounded: 5279.405997146907
+      value: 5279.41
+      error_positive: 0.07
+      error_negative: 0.07
+    mass_GeV: 5.2794099999999995
+    mass_error_GeV: 7.000000000000001e-05
+    mean_life:
+      pdgid: S041T
+      unit: s
+      display: (1637+-4)E-3
+      display_power_of_ten: -12
+      value_type: V
+      value_unrounded: 1.637e-12
+      value: 1.637e-12
+      error_positive: 4.0e-15
+      error_negative: 4.0e-15
+      comment: (Produced by HFLAV)
+    total_width_GeV: 4.020842742211362e-13
+    total_width_error_plus_GeV: 9.848971811907804e-16
+    total_width_error_minus_GeV: 9.800957324097928e-16
+  e:
+    pdg_particle: S003
+    kind: lepton
+    content: e-
+    charge: -1
+    mass_definition: physical mass of the listed state (PDG summary table)
+    mass:
+      pdgid: S003M
+      unit: MeV
+      display: 0.51099895069+-0.00000000016
+      display_power_of_ten: 0
+      value_type: AC
+      value_unrounded: 0.51099895069
+      value: 0.51099895069
+      error_positive: 1.6e-10
+      error_negative: 1.6e-10
+    mass_GeV: 0.0005109989506900001
+    mass_error_GeV: 1.6e-13
+    mean_life: stable; no mean-life row under this particle
+  mu:
+    pdg_particle: S004
+    kind: lepton
+    content: mu-
+    charge: -1
+    mass_definition: physical mass of the listed state (PDG summary table)
+    mass:
+      pdgid: S004M
+      unit: MeV
+      display: 105.6583755+-0.0000023
+      display_power_of_ten: 0
+      value_type: AC
+      value_unrounded: 105.6583755
+      value: 105.6583755
+      error_positive: 2.3e-06
+      error_negative: 2.3e-06
+    mass_GeV: 0.1056583755
+    mass_error_GeV: 2.3e-09
+    mean_life:
+      pdgid: S004T
+      unit: s
+      display: 2.1969811+-0.0000022
+      display_power_of_ten: -6
+      value_type: AC
+      value_unrounded: 2.196981148893498e-06
+      value: 2.1969811e-06
+      error_positive: 2.2e-12
+      error_negative: 2.2e-12
+    total_width_GeV: 2.995983701908041e-19
+    total_width_error_plus_GeV: 3.000103525840329e-25
+    total_width_error_minus_GeV: 3.000097517420385e-25
+  tau:
+    pdg_particle: S035
+    kind: lepton
+    content: tau-
+    charge: -1
+    mass_definition: physical mass of the listed state (PDG summary table)
+    mass:
+      pdgid: S035M
+      unit: MeV
+      display: 1776.93+-0.09
+      display_power_of_ten: 0
+      value_type: AC
+      value_unrounded: 1776.93246513409
+      value: 1776.93
+      error_positive: 0.09
+      error_negative: 0.09
+    mass_GeV: 1.7769300000000001
+    mass_error_GeV: 8.999999999999999e-05
+    mean_life:
+      pdgid: S035T
+      unit: s
+      display: 290.3+-0.5
+      display_power_of_ten: -15
+      value_type: AC
+      value_unrounded: 2.902908481725749e-13
+      value: 2.903e-13
+      error_positive: 5.0e-16
+      error_negative: 5.0e-16
+    total_width_GeV: 2.267350867723045e-12
+    total_width_error_plus_GeV: 3.911923512289446e-15
+    total_width_error_minus_GeV: 3.898471230610591e-15
+limits:
+  n_to_e+_pi-:
+    type: partial_lifetime_lower_limit
+    initial: n
+    final:
+    - e+
+    - pi-
+    charge_balance: 0
+    delta_B: -1
+    delta_L: -1
+    delta_B_minus_L: 0
+    invisible_lepton_charge_resolved: true
+    target: neutrons bound in nuclei (Super-Kamiokande, water); no free-neutron target
+    summary_row: S016.6
+    summary_display: '>5300(n),>24000(p)'
+    lifetime_row: S016T06
+    lifetime_row_description: tau(N --> e+ pi)
+    partial_lifetime_lower_yr: 5.3e+33
+    confidence_level: 90.0
+    reference:
+      reference: ABE 2017D
+      journal: PR D96 012003
+      inspire: '1600785'
+      title: Search for Nucleon Decay into Charged Antilepton Plus Meson in 0.316 Megaton**.Years Exposure
+        of the Super-Kamiokande Water Cherenkov Detector
+    partial_width_upper_GeV: 3.9353732623567994e-66
+  n_to_mu+_pi-:
+    type: partial_lifetime_lower_limit
+    initial: n
+    final:
+    - mu+
+    - pi-
+    charge_balance: 0
+    delta_B: -1
+    delta_L: -1
+    delta_B_minus_L: 0
+    invisible_lepton_charge_resolved: true
+    target: neutrons bound in nuclei (Super-Kamiokande, water); no free-neutron target
+    summary_row: S016.7
+    summary_display: '>3500(n),>16000(p)'
+    lifetime_row: S016T07
+    lifetime_row_description: tau(N --> mu+ pi)
+    partial_lifetime_lower_yr: 3.5e+33
+    confidence_level: 90.0
+    reference:
+      reference: ABE 2017D
+      journal: PR D96 012003
+      inspire: '1600785'
+      title: Search for Nucleon Decay into Charged Antilepton Plus Meson in 0.316 Megaton**.Years Exposure
+        of the Super-Kamiokande Water Cherenkov Detector
+    partial_width_upper_GeV: 5.959279511568868e-66
+  n_to_e+_K-:
+    type: partial_lifetime_lower_limit
+    initial: n
+    final:
+    - e+
+    - K-
+    charge_balance: 0
+    delta_B: -1
+    delta_L: -1
+    delta_B_minus_L: 0
+    invisible_lepton_charge_resolved: true
+    target: neutrons bound in nuclei (IMB-3, water); no free-neutron target
+    summary_row: S016.8
+    summary_display: '>17(n),>1000(p)'
+    lifetime_row: S016T08
+    lifetime_row_description: tau(N --> e+ K)
+    partial_lifetime_lower_yr: 1.7e+31
+    confidence_level: 90.0
+    reference:
+      reference: MCGREW 1999
+      journal: PR D59 052004
+      inspire: '495353'
+      title: Search for Nucleon Decay Using the IMB-3 Detector
+    partial_width_upper_GeV: 1.2269104876759437e-63
+  n_to_mu+_K-:
+    type: partial_lifetime_lower_limit
+    initial: n
+    final:
+    - mu+
+    - K-
+    charge_balance: 0
+    delta_B: -1
+    delta_L: -1
+    delta_B_minus_L: 0
+    invisible_lepton_charge_resolved: true
+    target: neutrons bound in nuclei (IMB-3, water); no free-neutron target
+    summary_row: S016.9
+    summary_display: '>26(n),>4500(p)'
+    lifetime_row: S016T09
+    lifetime_row_description: tau(N --> mu+ K)
+    partial_lifetime_lower_yr: 2.6e+31
+    confidence_level: 90.0
+    reference:
+      reference: MCGREW 1999
+      journal: PR D59 052004
+      inspire: '495353'
+      title: Search for Nucleon Decay Using the IMB-3 Detector
+    partial_width_upper_GeV: 8.022107034804245e-64
+  n_to_pi0_invisible:
+    type: partial_lifetime_lower_limit
+    initial: n
+    final:
+    - pi0
+    - nu?
+    charge_balance: 0
+    delta_B: -1
+    delta_L: null
+    delta_B_minus_L: null
+    invisible_lepton_charge_resolved: false
+    target: neutrons bound in nuclei (Super-Kamiokande, water); no free-neutron target
+    summary_row: S016.10
+    summary_display: '>1100(n),>390(p)'
+    lifetime_row: S016T10
+    lifetime_row_description: tau(N --> nu pi)
+    partial_lifetime_lower_yr: 1.1e+33
+    confidence_level: 90.0
+    reference:
+      reference: ABE 2014E
+      journal: PRL 113 121802
+      inspire: '1234231'
+      title: Search for Nucleon Decay via n --> nubar pi0 and p --> nubar pi+ in Super-Kamiokande
+    partial_width_upper_GeV: 1.8961343900446398e-65
+    invisible_note: the PDG row writes nu; the reference title names nubar (Delta(B-L) = 0); the detector
+      does not observe the neutrino, so its lepton number is assumed, not measured
+  p_to_e+_pi0:
+    type: partial_lifetime_lower_limit
+    initial: p
+    final:
+    - e+
+    - pi0
+    charge_balance: 0
+    delta_B: -1
+    delta_L: -1
+    delta_B_minus_L: 0
+    invisible_lepton_charge_resolved: true
+    target: protons free in hydrogen and bound in 16O (Super-Kamiokande, water)
+    summary_row: S016.6
+    summary_display: '>5300(n),>24000(p)'
+    lifetime_row: S016T06
+    lifetime_row_description: tau(N --> e+ pi)
+    partial_lifetime_lower_yr: 2.4e+34
+    confidence_level: 90.0
+    reference:
+      reference: TAKENAKA 2020
+      journal: PR D102 112011
+      inspire: '1827343'
+      title: Search for proton decay via $p\to e^+\pi^0$ and $p\to \mu^+\pi^0$ with an enlarged fiducial
+        volume in Super-Kamiokande I-IV
+    partial_width_upper_GeV: 8.690615954371267e-67
+  p_to_mu+_pi0:
+    type: partial_lifetime_lower_limit
+    initial: p
+    final:
+    - mu+
+    - pi0
+    charge_balance: 0
+    delta_B: -1
+    delta_L: -1
+    delta_B_minus_L: 0
+    invisible_lepton_charge_resolved: true
+    target: protons free in hydrogen and bound in 16O (Super-Kamiokande, water)
+    summary_row: S016.7
+    summary_display: '>3500(n),>16000(p)'
+    lifetime_row: S016T07
+    lifetime_row_description: tau(N --> mu+ pi)
+    partial_lifetime_lower_yr: 1.6e+34
+    confidence_level: 90.0
+    reference:
+      reference: TAKENAKA 2020
+      journal: PR D102 112011
+      inspire: '1827343'
+      title: Search for proton decay via $p\to e^+\pi^0$ and $p\to \mu^+\pi^0$ with an enlarged fiducial
+        volume in Super-Kamiokande I-IV
+    partial_width_upper_GeV: 1.30359239315569e-66
+  p_to_pi+_invisible:
+    type: partial_lifetime_lower_limit
+    initial: p
+    final:
+    - pi+
+    - nu?
+    charge_balance: 0
+    delta_B: -1
+    delta_L: null
+    delta_B_minus_L: null
+    invisible_lepton_charge_resolved: false
+    target: protons free in hydrogen and bound in 16O (Super-Kamiokande, water)
+    summary_row: S016.10
+    summary_display: '>1100(n),>390(p)'
+    lifetime_row: S016T10
+    lifetime_row_description: tau(N --> nu pi)
+    partial_lifetime_lower_yr: 3.9e+32
+    confidence_level: 90.0
+    reference:
+      reference: ABE 2014E
+      journal: PRL 113 121802
+      inspire: '1234231'
+      title: Search for Nucleon Decay via n --> nubar pi0 and p --> nubar pi+ in Super-Kamiokande
+    partial_width_upper_GeV: 5.3480713565361635e-65
+    invisible_note: the PDG row writes nu; the reference title names nubar (Delta(B-L) = 0); the detector
+      does not observe the neutrino, so its lepton number is assumed, not measured
+  n_to_e-_pi+:
+    type: partial_lifetime_lower_limit
+    initial: n
+    final:
+    - e-
+    - pi+
+    charge_balance: 0
+    delta_B: -1
+    delta_L: 1
+    delta_B_minus_L: -2
+    invisible_lepton_charge_resolved: true
+    target: neutrons bound in nuclei (see reference (multitrack search)); no free-neutron target
+    summary_row: S016.29
+    summary_display: '>65'
+    lifetime_row: S016T29
+    lifetime_row_description: tau(n --> e- pi+)
+    partial_lifetime_lower_yr: 6.5e+31
+    confidence_level: 90.0
+    reference:
+      reference: SEIDEL 1988
+      journal: PRL 61 2522
+      inspire: '270247'
+      title: Search for Multitrack Nucleon Decay
+    partial_width_upper_GeV: 3.208842813921698e-64
+  n_to_e-_K+:
+    type: partial_lifetime_lower_limit
+    initial: n
+    final:
+    - e-
+    - K+
+    charge_balance: 0
+    delta_B: -1
+    delta_L: 1
+    delta_B_minus_L: -2
+    invisible_lepton_charge_resolved: true
+    target: neutrons bound in nuclei (Frejus, iron); no free-neutron target
+    summary_row: S016.33
+    summary_display: '>32'
+    lifetime_row: S016T40
+    lifetime_row_description: tau(n --> e- K+)
+    partial_lifetime_lower_yr: 3.2e+31
+    confidence_level: 90.0
+    reference:
+      reference: BERGER 1991B
+      journal: PL B269 227
+      inspire: '321286'
+      title: Lifetime Limits on (B-L) Violating Nucleon Decay and di-Nucleon Decay Modes from the FREJUS
+        Experiment
+    partial_width_upper_GeV: 6.517961965778449e-64
+  Lambda_to_pi-_e+:
+    type: branching_fraction_upper_limit
+    initial: Lambda
+    final:
+    - pi-
+    - e+
+    charge_balance: 0
+    delta_B: -1
+    delta_L: -1
+    delta_B_minus_L: 0
+    invisible_lepton_charge_resolved: true
+    target: free Lambda hyperons (see reference title)
+    summary_row: S018.9
+    ratio_row: S018R09
+    ratio_row_description: G(Lambda --> pi- e+)/G(total)
+    branching_fraction_upper: 4.0e-07
+    confidence_level: 90.0
+    reference:
+    - reference: MCCRACKEN 2015
+      journal: PR D92 072002
+      inspire: '1382786'
+      title: Search for Baryon-Number and Lepton-Number Violating Decays of Lambda Hyperons using the
+        CLAS Detector at Jefferson Laboratory
+    partial_width_upper_GeV: 1.0060557231944975e-21
+  Lambda_to_pi-_mu+:
+    type: branching_fraction_upper_limit
+    initial: Lambda
+    final:
+    - pi-
+    - mu+
+    charge_balance: 0
+    delta_B: -1
+    delta_L: -1
+    delta_B_minus_L: 0
+    invisible_lepton_charge_resolved: true
+    target: free Lambda hyperons (see reference title)
+    summary_row: S018.10
+    ratio_row: S018R10
+    ratio_row_description: G(Lambda --> pi- mu+)/G(total)
+    branching_fraction_upper: 6.0e-07
+    confidence_level: 90.0
+    reference:
+    - reference: MCCRACKEN 2015
+      journal: PR D92 072002
+      inspire: '1382786'
+      title: Search for Baryon-Number and Lepton-Number Violating Decays of Lambda Hyperons using the
+        CLAS Detector at Jefferson Laboratory
+    partial_width_upper_GeV: 1.5090835847917462e-21
+  Lambda_to_K-_e+:
+    type: branching_fraction_upper_limit
+    initial: Lambda
+    final:
+    - K-
+    - e+
+    charge_balance: 0
+    delta_B: -1
+    delta_L: -1
+    delta_B_minus_L: 0
+    invisible_lepton_charge_resolved: true
+    target: free Lambda hyperons (see reference title)
+    summary_row: S018.13
+    ratio_row: S018R13
+    ratio_row_description: G(Lambda --> K- e+)/G(total)
+    branching_fraction_upper: 2.0e-06
+    confidence_level: 90.0
+    reference:
+    - reference: MCCRACKEN 2015
+      journal: PR D92 072002
+      inspire: '1382786'
+      title: Search for Baryon-Number and Lepton-Number Violating Decays of Lambda Hyperons using the
+        CLAS Detector at Jefferson Laboratory
+    partial_width_upper_GeV: 5.0302786159724875e-21
+  Lambda_to_K-_mu+:
+    type: branching_fraction_upper_limit
+    initial: Lambda
+    final:
+    - K-
+    - mu+
+    charge_balance: 0
+    delta_B: -1
+    delta_L: -1
+    delta_B_minus_L: 0
+    invisible_lepton_charge_resolved: true
+    target: free Lambda hyperons (see reference title)
+    summary_row: S018.14
+    ratio_row: S018R14
+    ratio_row_description: G(Lambda --> K- mu+)/G(total)
+    branching_fraction_upper: 3.0e-06
+    confidence_level: 90.0
+    reference:
+    - reference: MCCRACKEN 2015
+      journal: PR D92 072002
+      inspire: '1382786'
+      title: Search for Baryon-Number and Lepton-Number Violating Decays of Lambda Hyperons using the
+        CLAS Detector at Jefferson Laboratory
+    partial_width_upper_GeV: 7.545417923958732e-21
+  Lambda_to_pi+_e-:
+    type: branching_fraction_upper_limit
+    initial: Lambda
+    final:
+    - pi+
+    - e-
+    charge_balance: 0
+    delta_B: -1
+    delta_L: 1
+    delta_B_minus_L: -2
+    invisible_lepton_charge_resolved: true
+    target: free Lambda hyperons (see reference title)
+    summary_row: S018.7
+    ratio_row: S018R07
+    ratio_row_description: G(Lambda --> pi+ e-)/G(total)
+    branching_fraction_upper: 6.0e-07
+    confidence_level: 90.0
+    reference:
+    - reference: MCCRACKEN 2015
+      journal: PR D92 072002
+      inspire: '1382786'
+      title: Search for Baryon-Number and Lepton-Number Violating Decays of Lambda Hyperons using the
+        CLAS Detector at Jefferson Laboratory
+    partial_width_upper_GeV: 1.5090835847917462e-21
+  Lambda_to_K+_e-:
+    type: branching_fraction_upper_limit
+    initial: Lambda
+    final:
+    - K+
+    - e-
+    charge_balance: 0
+    delta_B: -1
+    delta_L: 1
+    delta_B_minus_L: -2
+    invisible_lepton_charge_resolved: true
+    target: free Lambda hyperons (see reference title)
+    summary_row: S018.11
+    ratio_row: S018R11
+    ratio_row_description: G(Lambda --> K+ e-)/G(total)
+    branching_fraction_upper: 2.0e-06
+    confidence_level: 90.0
+    reference:
+    - reference: MCCRACKEN 2015
+      journal: PR D92 072002
+      inspire: '1382786'
+      title: Search for Baryon-Number and Lepton-Number Violating Decays of Lambda Hyperons using the
+        CLAS Detector at Jefferson Laboratory
+    partial_width_upper_GeV: 5.0302786159724875e-21
+  Sigma0_to_pi-_e+:
+    type: total_width_budget
+    initial: Sigma0
+    note: no Sigma0 baryon-number-violating limit in the listings; Sigma0 decays electromagnetically to
+      Lambda gamma, so its total width is the only bound
+    partial_width_upper_GeV: 8.894756174324323e-06
+  Lambda_to_pi0_invisible:
+    type: total_width_budget
+    initial: Lambda
+    note: no Lambda --> pi0 nu row; the nearest rows are Lambda --> invisible (S018.103) and Lambda -->
+      K0S nu (S018.15)
+    partial_width_upper_GeV: 2.515139307986244e-15
+  free_n_to_e+_pi-:
+    type: total_width_budget
+    initial: n
+    note: all n limits above are for neutrons bound in nuclei; for a free neutron only the total width
+      from the mean life bounds the mode
+    partial_width_upper_GeV: 7.4941586804053285e-28

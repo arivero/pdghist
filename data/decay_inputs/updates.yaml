@@ -1,0 +1,37 @@
+# Results published after the PDG edition named in `supersedes_edition`.
+# Kept apart from data/decay_inputs/<edition>.yaml so that a test can be run
+# either on the frozen edition or on this later version.  Entered by hand;
+# every number has a locator.  Widths use the conventions of the edition files.
+version: 2026+post
+supersedes_edition: 2026
+entries:
+  p_to_pi+_invisible:
+    type: partial_lifetime_lower_limit
+    initial: p
+    final: [pi+, "nu?"]
+    edition_value_yr: 3.9e+32      # 2026.yaml, ABE 2014E, PRL 113 121802
+    partial_lifetime_lower_yr: 3.5e+32
+    partial_width_upper_GeV: 5.9592795115688676e-65
+    confidence_level: 90.0
+    direction: weaker than the edition value
+    target: protons free in hydrogen and bound in 16O (Super-Kamiokande I-V, water, 0.484 Mt yr)
+    invisible_note: the paper writes nu; the neutrino is not observed and its lepton number is not measured
+    reference:
+      arxiv: 2510.26232v2
+      title: Search for nucleon decay via p -> nu pi+ and n -> nu pi0 in 0.484 Mton-year of Super-Kamiokande data
+      locators: abstract; Table IV (tau/B = 3.5 x 10^32 yr); Sec. VI; signal targets in Sec. III
+  n_to_pi0_invisible:
+    type: partial_lifetime_lower_limit
+    initial: n
+    final: [pi0, "nu?"]
+    edition_value_yr: 1.1e+33      # 2026.yaml, ABE 2014E, PRL 113 121802
+    partial_lifetime_lower_yr: 1.4e+33
+    partial_width_upper_GeV: 1.4898198778922169e-65
+    confidence_level: 90.0
+    direction: stronger than the edition value
+    target: neutrons bound in 16O (Super-Kamiokande I-V, water, 0.484 Mt yr)
+    invisible_note: the paper writes nu; the neutrino is not observed and its lepton number is not measured
+    reference:
+      arxiv: 2510.26232v2
+      title: Search for nucleon decay via p -> nu pi+ and n -> nu pi0 in 0.484 Mton-year of Super-Kamiokande data
+      locators: abstract; Table IV (tau/B = 14.0 x 10^32 yr); Sec. VI; signal targets in Sec. III

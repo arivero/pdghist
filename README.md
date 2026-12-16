@@ -52,6 +52,7 @@ catalogue, with PDG Identifiers, is in [`data/quantities.yaml`](data/quantities.
 data/
   quantities.yaml      catalogue of tracked quantities + their PDG Identifiers
   history_covariance.yaml  edition inputs, covariance modes and W-Z covariance for the history diagnostics
+  decay_inputs/        2025 and 2026 decay and mass-response inputs, their diff and later updates
   <year>/
     summary.yaml       SM parameter values for that PDG edition  (from the database)
     masses.yaml        particle masses/widths parsed from that year's mass_width file
@@ -68,6 +69,7 @@ scripts/
   build_site.py        all YAML          -> docs/data.json
   pole_covariance.py   W/Z pole-angle comparison for 2025 and 2026
   lepton_weak_ratio.py lepton/electroweak ratios by edition and W-mass inversions
+  decay_inputs.py      frozen baryon, meson and lepton inputs and B-violating limits by edition
 tests/                 pytest checks of the diagnostics + a node render smoke test
 docs/                  the GitHub Pages site (index.html, app.js, style.css, data.json)
 ```
@@ -279,6 +281,22 @@ the six editions, the shared-scale response and the neutron comparison.
 ## Neutral-pion two-photon width
 
 The 2005 cubic rescaling of the total Z width gives 8.0933 eV with the 2026 listings. PrimEx I and II measured the neutral-pion two-photon partial width as 7.802 ± 0.117 eV. The difference is 2.48 combined standard errors under the stated independence assumptions. [Inputs, normalization and calculation](data/2026/src/neutral_pion_width.md)
+
+## Frozen inputs for baryon-pole and mass-response tests
+
+`data/decay_inputs/2026.yaml` and `2025.yaml` freeze, for each edition, the masses and mean lives of $p$, $n$, $\Lambda$, $\Sigma^0$, $\pi^\pm$, $\pi^0$, $K^\pm$, $B^\pm$ and the three charged leptons, together with the baryon-number-violating limits requested in [issue #5](https://github.com/arivero/pdghist/issues/5). Each edition is read from its own database release (`pdgall-2026.0.sqlite`, release of 30 May 2026; `pdgall-2025-v0.2.2.sqlite`, release of 26 November 2025). Every entry carries its PDG Identifier, the printed summary value, the value type of the selected row and, for limits, the confidence level, reference and target. Run `python3 scripts/decay_inputs.py` with the databases in `data/_sqlite/`, or `python3 scripts/decay_inputs.py --check` without them. The tests are in `tests/test_decay_inputs.py`.
+
+All masses are physical masses of the listed charge state. Isospin-averaged pure-QCD lattice masses are a different observable and are not stored. Widths use one convention, $\Gamma=\hbar/\tau$ with $\hbar=6.582119569\times10^{-25}$ GeV s and the Julian year $3.15576\times10^7$ s. The three kinds of bound are kept apart.
+
+| Kind | Example (2026) | Partial width bound |
+|---|---|---|
+| Lower limit on a partial lifetime | $p\to e^+\pi^0$: $\tau/B>2.4\times10^{34}$ yr, 90% CL, S016T06 | $8.69\times10^{-67}$ GeV |
+| Upper limit on a branching fraction | $\Lambda\to\pi^-e^+$: $B<4\times10^{-7}$, 90% CL, S018R09 | $1.01\times10^{-21}$ GeV |
+| Total-width budget | free $n$: $\tau_n=878.3\pm0.4$ s, S017T | $7.49\times10^{-28}$ GeV |
+
+All neutron limits concern neutrons bound in nuclei. The $N\to\nu\pi$ rows do not resolve the lepton number of the invisible neutrino. The neutron rows $e^+K^-$ (S016T08, $1.7\times10^{31}$ yr) and $e^-K^+$ (S016T40, $3.2\times10^{31}$ yr) are separate entries, and a test checks their orientation and the charge balance of every mode. No $\Sigma^0$ limit and no $\Lambda\to\pi^0\nu$ limit exist in the listings, so the total width is recorded as the only bound. Between the 2025 and 2026 editions the limits are unchanged; the neutron mean life ($878.4\pm0.5\to878.3\pm0.4$ s), the $B^\pm$ mean life ($1.638\to1.637$ ps) and the proton, neutron and electron masses (CODATA 2022) change ([diff](data/decay_inputs/diff_2025_2026.yaml)). [`updates.yaml`](data/decay_inputs/updates.yaml) keeps the later Super-Kamiokande result [arXiv:2510.26232v2](https://arxiv.org/abs/2510.26232) as a separate version: $p\to\nu\pi^+$ weakens to $3.5\times10^{32}$ yr and $n\to\nu\pi^0$ strengthens to $1.4\times10^{33}$ yr (abstract and Table IV).
+
+Status: a compilation of published values with derived widths. It contains no new result.
 
 ## Edition-to-edition changes and their covariance
 
