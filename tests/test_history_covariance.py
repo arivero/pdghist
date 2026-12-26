@@ -111,8 +111,13 @@ def test_chi2_survival():
     assert bs.chi2_sf(7.3, 3) == pytest.approx(0.06292623645904312, rel=1e-12)
 
 
-def test_real_z_mass_chain_from_the_listings():
-    out = bs.build()
+@pytest.fixture(scope="module")
+def published_history():
+    return bs.build()
+
+
+def test_real_z_mass_chain_from_the_listings(published_history):
+    out = published_history
     q = next(q for q in out["quantities"] if q["key"] == "Z_mass")
     diag = q["history_diagnostics"]["pdg_database"]
     by = {(p["from"], p["to"]): p for p in diag["pairs"]}
@@ -130,8 +135,8 @@ def test_real_z_mass_chain_from_the_listings():
     assert wby[(2025, 2026)]["z_range"][0] == pytest.approx(0.0067 / 0.021)
 
 
-def test_plots_survive_without_any_covariance_record():
-    full = bs.build()
+def test_plots_survive_without_any_covariance_record(published_history):
+    full = published_history
     bare = bs.build(cov_config={})
     for qf, qb in zip(full["quantities"], bare["quantities"]):
         assert qf["key"] == qb["key"]

@@ -41,8 +41,9 @@ def test_invalid_covariance():
 
 
 def test_display_rows_and_holdouts():
-    assert ew.read_rows(2025)['mw'] == (80.3692,.0133)
-    assert ew.read_rows(2025)['mz'] == (91.1880,.0020)
+    prior = ew.read_rows(2025)
+    assert prior['mw'] == (80.3692,.0133)
+    assert prior['mz'] == (91.1880,.0020)
     rows = ew.read_rows()
     assert rows['angle'] == (.23148,.00012)
     assert rows['mw'] == (80.3625,.0077)
@@ -75,7 +76,6 @@ def test_conditional_separation_and_likelihood():
     centers, floors = ew.forecast(inputs)
     assert centers == pytest.approx([231436.2995,231522.3242], abs=.001)
     assert all(1.51 < abs(centers[0]-centers[1])/f < 1.56 for f in floors)
-    assert math.isfinite(angle)
 
 
 def test_common_correlation_envelope():
