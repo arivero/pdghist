@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 """Scrape the weak mixing angle sin^2(theta_W) from the PDG "Electroweak Model
-and Constraints on New Physics" review, which is NOT carried in PDG's
-machine-readable database.
+and Constraints on New Physics" review. Keep its scheme values separate from the direct S044SEF average.
 
 For each edition with a Standard Model review PDF, this downloads the PDF,
 converts it to text with `pdftotext`, extracts the on-shell and effective
@@ -107,9 +106,9 @@ def extract(text):
 
 MD = """# Electroweak review — sin²(theta_W), PDG {year} edition
 
-The weak mixing angle is not carried in PDG's machine-readable database; it
-lives only in the narrative *Electroweak Model and Constraints on New Physics*
-review. These values were extracted from that review's "schemes" table.
+These scheme values come from the *Electroweak Model and Constraints on New
+Physics* review. The direct effective leptonic angle, where available, has
+a separate database entry (S044SEF).
 
 - Source: PDG *Review of Particle Physics* {year}, review "Electroweak Model and
   Constraints on New Physics".

@@ -18,7 +18,7 @@ sanity cross-check:
 |---|---|
 | **PDG database** | the all-editions `pdgall` SQLite database (headline value per edition, back to 1958) |
 | **mass_width file** | the yearly `mass_width` machine-readable files (2004–present) |
-| **Electroweak review** | values extracted from the PDG *Electroweak Model* review (the weak mixing angle is not in the database) |
+| **Electroweak review** | scheme and fit values extracted from the PDG *Electroweak Model* review. The direct effective leptonic angle is also in the database as S044SEF |
 | **EW fit (constrained)** | the SM-constrained best-fit `m_W` and `m_Z` from the EW review's fit table (~2× more precise than direct `m_W`) |
 
 ## The site
@@ -68,6 +68,7 @@ scripts/
   extract_db.py        pdgall SQLite     -> data/<year>/summary.yaml + quantities.yaml
   scrape_reviews.py    Electroweak review PDFs -> data/<year>/electroweak.yaml
   build_site.py        all YAML          -> docs/data.json
+  joint_electroweak.py   W and leptonic angle with their shared inputs
   pole_covariance.py   W/Z pole-angle comparison for 2025 and 2026
   lepton_weak_ratio.py lepton/electroweak ratios by edition and W-mass inversions
   decay_inputs.py      frozen baryon, meson and lepton inputs and B-violating limits by edition
@@ -167,6 +168,12 @@ Notes:
 - `docs/data.json` is a build artefact but **is** committed, because GitHub
   Pages serves the site straight from `docs/` with no build step.
 - Keep one commit per PDG edition update so the history is easy to bisect.
+
+## Joint W mass and angle comparison
+
+[Conditional angle test](joint-electroweak.md) · [Code](scripts/joint_electroweak.py) · [Issue 6](https://github.com/arivero/pdghist/issues/6)
+
+The 2026 direct angle adds little discrimination at the registered W mass in the independent-input calculation. The conditional pulls are +0.331 for the de Vries hypothesis and −0.319 for the SM. The full PDG joint covariance is unavailable. The calculation reports alternative correlations and the precision a new measurement would need.
 
 ## W/Z pole comparison in two editions
 

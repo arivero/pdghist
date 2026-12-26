@@ -1,8 +1,8 @@
 # Electroweak review — sin²(theta_W), PDG 2026 edition
 
-The weak mixing angle is not carried in PDG's machine-readable database; it
-lives only in the narrative *Electroweak Model and Constraints on New Physics*
-review. These values were extracted from that review's "schemes" table.
+These scheme values come from the *Electroweak Model and Constraints on New
+Physics* review. The direct effective leptonic angle, where available, has
+a separate database entry (S044SEF).
 
 - Source: PDG *Review of Particle Physics* 2026, review "Electroweak Model and
   Constraints on New Physics".
