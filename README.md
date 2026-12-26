@@ -169,6 +169,12 @@ Notes:
   Pages serves the site straight from `docs/` with no build step.
 - Keep one commit per PDG edition update so the history is easy to bisect.
 
+## First-row CKM history
+
+[Direct test and interpretation](ckm-first-row.md) · [19 PDG editions](data/ckm_first_row.csv) · [Replay](scripts/ckm_first_row.py) · [Issue 7](https://github.com/arivero/pdghist/issues/7)
+
+The largest change in 2008–2026 came in 2020. Updating the inner electroweak correction at a fixed nuclear input reproduces both displayed Vud values. A shift in the relative contribution of the kaon channels partly compensated the fall. The data preserve the direct test and the unitarity-constrained fit separately.
+
 ## Joint W mass and angle comparison
 
 [Conditional angle test](joint-electroweak.md) · [Code](scripts/joint_electroweak.py) · [Issue 6](https://github.com/arivero/pdghist/issues/6)
