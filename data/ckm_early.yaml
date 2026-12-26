@@ -1,0 +1,267 @@
+# PDG issues #7 and #3. See ckm-early.md and ckm_early_sources.csv.
+# Keys ckm{edition} identify the CKM or earlier weak-interaction source.
+# Each value/error pair is [central, absolute quoted error], dimensionless
+# unless units are explicit. A fit interval is [lower, upper]. Pages refer
+# to the PDF or to pages of the original PostScript in 1995–1997.
+# Printed ranges are transcribed with the displayed precision.
+#
+# The early screen was limited to contents and selected weak sections.
+# 'no_row_located' never means a physical zero or a missing quantity in nature.
+screen:
+  1973: {pages: [1], status: no_row_located}
+  1974: {pages: [2, 3, 15], status: no_row_located}
+  1975: {pages: [1], status: supplement}
+  1976: {pages: [1], status: no_row_located}
+  1977: {pages: [2, 5], status: supplement}
+  1978: {pages: [1, 2, 15], status: no_row_located}
+
+# d = |Vud|, s = |Vus|, b = |Vub|, c = |Vcb|, r = |Vub|/|Vcb|.
+# The 1980 and 1982 entries are reported KM parameters. The reviews do
+# not supply an independent b-decay extraction for the quoted b value here.
+history:
+  1980: &param
+    status: parameters
+    locator: "p. 41 (S41), weak parameters at right, references on S42"
+    d: [0.9737, 0.0025]
+    s: [0.219, 0.011]
+    b: [0.06, 0.06]
+  1982:
+    <<: *param
+    locator: "p. 47 (printed 26), weak parameters at right, references on p. 48"
+  1984:
+    status: bound
+    locator: "pp. 296–297 (S296–297), Appendix III, Eqs. 4, 6, 11, 13"
+    d: [0.9737, 0.0025]
+    s: [0.219, 0.011]
+    d_alternative: [0.9730, 0.0024]
+    s_alternative_stat_theory: [0.227, 0.003, 0.013]
+    s_alternative_stat_only: [0.231, 0.003]
+    r_upper: 0.15
+    c_range: [0.036, 0.070]
+    fit90: [[0.9705, 0.9770], [0.21, 0.24], [0.0, 0.014]]
+  1986:
+    status: bound
+    locator: "pp. 73–74 (printed 74–75), Eqs. 5, 6, 12, 14, 16"
+    d: [0.9729, 0.0012]
+    s: [0.221, 0.002]
+    r_upper: 0.19
+    r_upper_alternative: 0.14
+    c_range: [0.037, 0.053]
+    fit90: [[0.9742, 0.9756], [0.219, 0.225], [0.0, 0.008]]
+  1988:
+    status: bound
+    locator: "pp. 107–108, Eqs. 5, 7, 12, 13, 15"
+    d: [0.9747, 0.0011]
+    s: [0.2197, 0.0019]
+    kaon: [0.2196, 0.0023]
+    r_upper: 0.20
+    r_lower_conditional: 0.07
+    c: [0.046, 0.010]
+    fit90: [[0.9748, 0.9761], [0.217, 0.223], [0.003, 0.010]]
+  1990: &ratio
+    status: ratio
+    locator: "pp. 73–74 (III.61–62), Eqs. 5–7, 12, 14"
+    d: [0.9744, 0.0010]
+    s: [0.2205, 0.0018]
+    kaon: [0.2196, 0.0023]
+    hyperon: [0.222, 0.003]
+    r: [0.09, 0.04]
+    c: [0.044, 0.009]
+    fit90: [[0.9747, 0.9759], [0.218, 0.224], [0.001, 0.007]]
+  1992:
+    <<: *ratio
+    locator: "pp. 122–123 (III.65–66), Eqs. 5–7, 12, 14"
+    r: [0.10, 0.03]
+    c: [0.043, 0.007]
+    fit90: [[0.9747, 0.9759], [0.218, 0.224], [0.002, 0.007]]
+  1994:
+    <<: *ratio
+    locator: "pp. 146–147 (printed 1315–1316), Eqs. 28.5–7, 28.12, 28.14"
+    r: [0.08, 0.02]
+    c: [0.040, 0.005]
+    fit90: [[0.9747, 0.9759], [0.218, 0.224], [0.002, 0.005]]
+  1995: &mix
+    <<: *ratio
+    locator: "pp. 3–5, Eqs. 31.6–8, 31.13–14"
+    d: [0.9736, 0.0010]
+    r: [0.08, 0.02]
+    c: [0.041, 0.003]
+    fit90: [[0.9745, 0.9757], [0.219, 0.224], [0.002, 0.005]]
+  1996:
+    <<: *mix
+    locator: "pp. 3–4, Eqs. 11.6–8, 11.13–14"
+  1997: &kaon
+    status: ratio
+    locator: "pp. 3–4, Eqs. 11.7–8, 11.13–14"
+    d: [0.9740, 0.0010]
+    s: [0.2196, 0.0023]
+    r: [0.08, 0.02]
+    c: [0.0395, 0.0017]
+    fit90: [[0.9745, 0.9760], [0.217, 0.224], [0.0018, 0.0045]]
+  1998: *kaon
+  1999: &neutron
+    status: ratio
+    locator: "pp. 3, 5, Eqs. 11.6–7, 11.12–13"
+    d: [0.9735, 0.0008]
+    s: [0.2196, 0.0023]
+    r: [0.090, 0.025]
+    c: [0.0402, 0.0019]
+    fit90: [[0.9742, 0.9757], [0.219, 0.226], [0.002, 0.005]]
+  2000: *neutron
+  2001: *neutron
+  2002: &flat
+    status: magnitude
+    locator: "pp. 3, 5, Eqs. 11.6, 11.8, 11.12 and discussion p. 6"
+    d: [0.9734, 0.0008]
+    s: [0.2196, 0.0026]
+    b: [0.0036, 0.0007]
+    nuclear: [0.9740, 0.0005]
+    nuclear_extra_flat: 0.0005
+    neutron: [0.9725, 0.0013]
+    fit90: [[0.9741, 0.9756], [0.219, 0.226], [0.0025, 0.0048]]
+  # The 2003 archive explicitly links to the 2002 reviews.
+  2003: *flat
+  2004: &early
+    status: magnitude
+    locator: "pp. 3, 5, Eqs. 11.6, 11.8, 11.12 and discussion p. 6"
+    d: [0.9738, 0.0005]
+    s: [0.2200, 0.0026]
+    b: [0.00367, 0.00047]
+    nuclear: [0.9740, 0.0005]
+    neutron: [0.9725, 0.0013]
+    fit90: [[0.9739, 0.9751], [0.221, 0.227], [0.0029, 0.0045]]
+  2005: *early
+  2006: &new
+    status: magnitude
+    locator: "pp. 2, 3, 6, Eqs. 11.7–8, 11.12, test p. 13, global fit p. 14 Eq. 11.26"
+    d: [0.97377, 0.00027]
+    s: [0.2257, 0.0021]
+    b: [0.00431, 0.00030]
+    test: [0.9992, 0.0011]
+    # global fit central, plus error, minus error, all in absolute units
+    fit: [[0.97383, 0.00024, 0.00023], [0.2272, 0.0010, 0.0010], [0.00396, 0.00009, 0.00009]]
+  2007: *new
+
+# The KL particle listings report a decay fit with a branching-sum
+# constraint. This has no CKM unitarity constraint. All rates are in
+# 10^8 /s as on PDF p. 4. Branches and lifetimes (ns) are from p. 2.
+# Correlations on p. 4 refer to x_e, x_mu and the TOTAL WIDTH, in order
+# e/mu, e/total, mu/total. The index of the muon mode changes in 2006.
+# ratio is the separately printed fit to mu/e, not a new experiment.
+kl:
+  2002:
+    electron: [0.0750, 0.0008]
+    muon: [0.0525, 0.0007]
+    ratio: [0.701, 0.009]
+    ratio_page: 5
+    be: [0.3879, 0.0027]
+    bm: [0.2718, 0.0025]
+    tau: [51.7, 0.4]
+    rho: [-0.36, 0.0, 0.0]
+    chi2_dof: [43.6, 40]
+  2004:
+    electron: [0.0750, 0.0008]
+    muon: [0.0525, 0.0007]
+    ratio: [0.701, 0.009]
+    ratio_page: 5
+    be: [0.3881, 0.0027]
+    bm: [0.2719, 0.0025]
+    tau: [51.8, 0.4]
+    rho: [-0.38, 0.0, 0.0]
+    chi2_dof: [43.7, 42]
+  2005:
+    electron: [0.0783, 0.0008]
+    muon: [0.0522, 0.0008]
+    ratio: [0.667, 0.011]
+    ratio_page: 6
+    be: [0.4040, 0.0022]
+    bm: [0.2696, 0.0035]
+    tau: [51.6, 0.4]
+    rho: [-0.72, 0.0, 0.0]
+    chi2_dof: [78.0, 17]
+  2006:
+    electron: [0.0792, 0.0004]
+    muon: [0.05285, 0.00024]
+    ratio: [0.6668, 0.0032]
+    ratio_page: 6
+    be: [0.4053, 0.0015]
+    bm: [0.2702, 0.0007]
+    tau: [51.14, 0.21]
+    rho: [-0.15, -0.28, -0.09]
+    chi2_dof: [14.8, 10]
+  2007:
+    electron: [0.07928, 0.00035]
+    muon: [0.05287, 0.00024]
+    ratio: [0.6669, 0.0028]
+    ratio_page: 6
+    be: [0.4056, 0.0012]
+    bm: [0.2705, 0.0007]
+    tau: [51.16, 0.20]
+    rho: [-0.23, -0.17, -0.09]
+    chi2_dof: [28.0, 14]
+
+# S013 listing rows, labels preserve which data entered each fit.
+observations:
+  cho80_ratio: [0.702, 0.011]                    # kl2004 p.5, kl2005 p.6
+  ktev04_ratio: [0.6640, 0.0014, 0.0022]         # kl2005 p.6, stat and syst
+  na48_04_be_two_tracks: [0.4978, 0.0035]        # kl2005 p.8
+  ktev04_be: [0.4067, 0.0011]                   # kl2006 p.5
+  ktev04_bm: [0.2701, 0.0009]                   # kl2006 p.6
+  kloe06_be: [0.4007, 0.0005, 0.0015]           # kl2006 p.5
+  kloe06_bm: [0.2698, 0.0005, 0.0015]           # kl2006 p.6
+  kloe06_ratio: [0.6740, 0.0059]                # kl2006 p.6
+
+# Fixed-2006 replay of the neutral-kaon rate in udus2006, Eq. 9 p. 4.
+calibration:
+  GF: [1.16637e-5, 0.00001e-5]         # constants p. 1, GeV^-2
+  hbar: [6.58211915e-25, 0.00000056e-25] # constants p. 1, GeV s
+  mK: [0.497648, 0.000022]             # mesons p. 22, GeV
+  SEW: 1.023                            # udus2006 p. 7
+  f: [0.961, 0.008]                    # udus2006 p. 8
+  electron: {I: [0.1535, 0.0011], delta: [0.0104, 0.002]}  # p. 7
+  muon: {I: [0.10165, 0.0008], delta: [0.019, 0.003]}      # p. 7
+
+# Distinct 2006 specialist fit, udus2006 Tables 2 (p. 5) and 3 (p. 7).
+# These two partial widths are printed in 10^7 /s.
+specialist_kl:
+  be: [0.4040, 0.0008]
+  bm: [0.2699, 0.0008]
+  electron: [0.7908, 0.0032]
+  muon: [0.5283, 0.0023]
+  tau: [50.98, 0.21]
+
+# udus2006 and udus2007, Table 1, p. 3 in each.
+# Each row gives ft (seconds), its quoted error (seconds), |Vud|,
+# and the isotope-specific error on |Vud|. Common errors are separate.
+# Nucleus labels follow the printed table with 14O normalized to letter O.
+specialist:
+  2006:
+    d: [0.97377, 0.00027]                 # Eq. 4, p. 2
+    s: [0.2257, 0.0021]                   # Eq. 11, p. 8
+    test: [0.9992, 0.0005, 0.0009]        # Eq. 18, p. 9
+    common: [0.00015, 0.00019]
+    nuclei:
+      10C: [3039.5, 4.7, 0.97381, 0.00077]
+      14O: [3043.3, 1.9, 0.97368, 0.00039]
+      26Al: [3036.8, 1.1, 0.97406, 0.00023]
+      34Cl: [3050.0, 1.2, 0.97412, 0.00026]
+      38K: [3051.1, 1.0, 0.97404, 0.00026]
+      42Sc: [3046.8, 1.2, 0.97330, 0.00032]
+      46V: [3050.7, 1.2, 0.97280, 0.00034]
+      50Mn: [3045.8, 1.6, 0.97367, 0.00041]
+      54Co: [3048.4, 1.1, 0.97373, 0.00040]
+  2007:
+    d: [0.97418, 0.00027]                 # Eq. 4, p. 2
+    s: [0.2255, 0.0019]                   # Eq. 11, p. 5
+    test: [0.9999, 0.0005, 0.0009]        # Eq. 18, p. 7
+    common: [0.00014, 0.00019]
+    nuclei:
+      10C: [3039.5, 4.7, 0.97370, 0.00080]
+      14O: [3042.5, 2.7, 0.97411, 0.00051]
+      26Al: [3037.0, 1.1, 0.97400, 0.00024]
+      34Cl: [3050.0, 1.1, 0.97417, 0.00034]
+      38K: [3051.1, 1.0, 0.97413, 0.00039]
+      42Sc: [3046.4, 1.4, 0.97423, 0.00044]
+      46V: [3049.6, 1.6, 0.97386, 0.00049]
+      50Mn: [3044.4, 1.2, 0.97487, 0.00045]
+      54Co: [3047.6, 1.5, 0.97490, 0.00054]

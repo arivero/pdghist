@@ -1,6 +1,6 @@
 # What moved the direct CKM first-row test?
 
-[PDG records, 2008–2026](data/ckm_first_row.csv) · [Calculation](scripts/ckm_first_row.py) · [Tests](tests/test_ckm_first_row.py) · [Issue 7](https://github.com/arivero/pdghist/issues/7)
+[Earlier editions](ckm-early.md) · [PDG records, 2008–2026](data/ckm_first_row.csv) · [Calculation](scripts/ckm_first_row.py) · [Tests](tests/test_ckm_first_row.py) · [Issue 7](https://github.com/arivero/pdghist/issues/7)
 
 **The largest change in these 19 editions comes in 2020.** The direct sum $S=|V_{ud}|^2+|V_{us}|^2+|V_{ub}|^2$ fell from 0.9994(5) to 0.9985(5). Replaying the change in one electroweak correction at a fixed nuclear input reproduces both displayed values of $|V_{ud}|$. The kaon average partly compensated that fall even though neither displayed kaon channel increased.
 
@@ -60,4 +60,4 @@ assigns **−27.20** millionths of the shift in $s^2$ to the channel centres and
 
 Run `python3 scripts/ckm_first_row.py` and `python3 -m pytest -q tests/test_ckm_first_row.py`. For a selected edition use `read()[year]` and `squares(row)` in the script. Direct `ub` and `ub_err` are in thousandths. Other magnitudes, including `fit_ub`, are absolute. Fields beginning with `p_` locate PDF pages. The reviewed rows and dates were extracted on 26 December 2026 using `pdftotext -layout`, with visual checks of 2020 p. 3 and 2026 p. 12. The two specialist reviews supply interpretation outside the matrix series. PDF rights remain with their holders. The archive stores numbers, source locators and file hashes.
 
-To repeat extraction, put the CSV-linked PDFs in a temporary directory as `YEAR.pdf` and run `python3 scripts/ckm_first_row.py --extract DIRECTORY` to print the CSV. The series covers every year 2008 through 2026. Older editions remain unexamined in this series. A missing row before 2008 implies no conclusion about whether the quantity was defined or available. Earlier sources include the [2004](https://pdg.lbl.gov/2004/reviews/kmmixrpp.pdf) and [2006](https://pdg.lbl.gov/2006/reviews/kmmixrpp.pdf) CKM reviews under different filenames.
+To repeat extraction, put the CSV-linked PDFs in a temporary directory as `YEAR.pdf` and run `python3 scripts/ckm_first_row.py --extract DIRECTORY` to print the CSV. The series covers every year 2008 through 2026. The [earlier record](ckm-early.md) uses a separate format to retain bounds, ratios and changes within the annual updates.

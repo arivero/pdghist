@@ -171,7 +171,9 @@ Notes:
 
 ## First-row CKM history
 
-[Direct test and interpretation](ckm-first-row.md) · [19 PDG editions](data/ckm_first_row.csv) · [Replay](scripts/ckm_first_row.py) · [Issue 7](https://github.com/arivero/pdghist/issues/7)
+[Early record and the 2005 kaon update](ckm-early.md) · [Early data](data/ckm_early.yaml) · [2008–2026](ckm-first-row.md) · [Later data](data/ckm_first_row.csv) · [Issue 7](https://github.com/arivero/pdghist/issues/7)
+
+The archive separates early parameter fits, bounds and point determinations. The [early replay](scripts/ckm_early.py) starts complete point sums in 1990. In 2005 the neutral-kaon rate changed while the general CKM review still gave its 2004 inputs. In 2007 the specialist review revised the nuclear result. A comparison of nine transitions separates the effects of decay data, total corrections and averaging.
 
 The largest change in 2008–2026 came in 2020. Updating the inner electroweak correction at a fixed nuclear input reproduces both displayed Vud values. A shift in the relative contribution of the kaon channels partly compensated the fall. The data preserve the direct test and the unitarity-constrained fit separately.
 
