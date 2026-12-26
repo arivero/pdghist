@@ -100,3 +100,48 @@ With fixed marginal errors and unconstrained **residual** correlation $r$, the c
 For a new independent measurement, hold today's W result fixed. The conditional angle centres in millionths are 231436.30 and 231522.32. Their separation is 86.02. Subtract the current experimental angle variance $120^2$ from each conditional variance to obtain the residual standard deviations 55.49 and 56.60. A three-standard-deviation separation at these centres needs a total conditional error below 28.68, so it would also require improving the radiative and calibration inputs. This forecast is conditional on the independent-input scenario.
 
 Run `python3 scripts/joint_electroweak.py` and `python3 -m pytest -q tests/test_joint_electroweak.py` from the repository root. Tests include a correlated synthetic pair, an exact duplicate, an independent measurement and exclusion of both target rows from the prediction functions.
+
+## 5. Can the missing correlations reverse the W comparison?
+
+**Within the following common input family the answer is no.** The angle can add at most 0.04870 to twice the log likelihood ratio, against the W-only contribution of −0.98208. It can substantially strengthen the preference for the SM. One calibration number that can sharply restrict the range is the correlation of the measured angle with the measured W **pole**, including the width conversion. For example, a bound of 0.1 on its absolute value would limit the loss from the angle to 0.330, even allowing the other correlations below to vary freely.
+
+Keep the measured W mass, W width, Z mass and Z width mutually independent as in §3. Allow the angle to correlate with all four. Independently let the correlation $t$ of the W and angle missing orders range over $[-1,1]$. Keep all other input pairs independent. Use the same input correlations in both hypotheses. These are possible Gaussian error models for the retrospective pole comparison. Their extremes carry no empirical probability assignment.
+
+Rotate the two standardized W errors into the direction of their combined pole shift and its orthogonal complement. Only the former enters either residual. Write $c,z,w$ for the angle correlations with this pole direction, the Z mass and the Z width. The full admissible set after projection is
+$$
+ u=(c,z,w),\qquad \|u\|\le1,\qquad -1\le t\le1 .
+$$
+Indeed, the Schur complement of the identity block of four experimental errors requires the squared length of the correlation vector to be at most one. Conversely each displayed triple works with zero correlation in the omitted direction. The theory pair forms a separate positive semidefinite block.
+
+For a model with residual $(x,y)$ write $a=C_{11}$, $b=C_{12}$ and $d=C_{22}$. The W variance $a$ stays fixed. For $r=(u,t)$, $b=b_0+p\cdot r$ and $d=d_0+q\cdot r$ have the following slopes, rounded only for display. They follow by adding the shared cross terms of §3. For example, $p_c$ is the measured angle error times the norm of the two measured W shifts.
+
+| Model | $p_c$ | $p_z$ | $p_w$ | $p_t$ | $q_c$ | $q_z$ | $q_w$ | $q_t$ |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| dV | 938.006 | −211.620 | 6.650 | 0 | 0 | 2406.301 | −76.726 | 1980.702 |
+| SM | 938.006 | −302.159 | 0 | 171.708 | 0 | 3453.101 | 0 | 0 |
+
+Put $g=y-xb/a$, $h=d-b^2/a$ and $J=g^2/h+\log h$. Both conditional variances stay positive even at singular input covariances. For instance the independent top and hadronic shifts in §3 span two residual directions in the SM. The dV mass has a nonzero experimental direction and its angle has an independent hadronic shift. The incremental statistic is $G=J_{\rm SM}-J_{\rm dV}$. The [subdivision calculation](scripts/angle_envelope.py) gives
+$$
+ -37.3941 < G < 0.04870,\qquad
+ |c|\le 0.1\ \Longrightarrow\ G>-0.330 .
+$$
+
+| $c$ | $z$ | $w$ | $t$ | $G$ |
+|---:|---:|---:|---:|---:|
+| 0 | 0 | 0 | 0 | −0.000438 |
+| −0.38358 | −0.92340 | 0.0138 | −1 | +0.048694 |
+| 0.95554535 | −0.29469730 | 0.00930424 | −1 | −37.393921 |
+
+These feasible examples place both endpoints of the unrestricted range close to the bounds. The large negative value uses nearly complete sharing of the angle calibration and perfectly anticorrelated missing orders. It illustrates how a narrow conditional distribution can magnify a residual.
+
+**How the bounds are checked.** Start with a box covering the ball and the theory interval. Discard boxes missing the ball. Subdivide whenever interval evaluation cannot certify $h>0$ throughout a box. Otherwise bound the gradient from
+$$
+ J_d=1/h-(g/h)^2,\qquad J_b=-2(xg/h+bJ_d)/a,\qquad
+ \nabla J=pJ_b+qJ_d.
+$$
+For box centre $m$ and radii $s$, enclose the gradient of $G$ componentwise in $P\pm E$. The line segment from $m$ to a feasible point stays inside the box. Integrating the gradient, then bounding the linear part once by the box and once by the ball, gives
+$$
+ G\le G(m)+E\cdot s+
+ \min\{ |P|\cdot s,\ \|P_u\|-P_u\cdot m_u+|P_t|s_t\}.
+$$
+Reverse the two models for a lower bound. Bisect any remaining box until all have passed. The two full checks visited 20,567 and 33,033 boxes. The tighter lower check visited 563. Run `python3 scripts/angle_envelope.py --exact` for rational subdivisions, an integer upper bound for the square root and an upward enclosure of the centre log ratio. The proof fixes the binary64 residuals and sensitivity coefficients computed in §3. It covers the continuous correlation set for those coefficients. Rounding in the original predictions, nonlinear error propagation, other unknown input correlations and model selection fall outside the bound.

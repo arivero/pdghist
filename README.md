@@ -173,7 +173,7 @@ Notes:
 
 [Conditional angle test](joint-electroweak.md) · [Code](scripts/joint_electroweak.py) · [Issue 6](https://github.com/arivero/pdghist/issues/6)
 
-The 2026 direct angle adds little discrimination at the registered W mass in the independent-input calculation. The conditional pulls are +0.331 for the de Vries hypothesis and −0.319 for the SM. The full PDG joint covariance is unavailable. The calculation reports alternative correlations and the precision a new measurement would need.
+The 2026 direct angle adds little discrimination at the registered W mass in the independent-input calculation. The conditional pulls are +0.331 for the de Vries hypothesis and −0.319 for the SM. The full PDG joint covariance is unavailable. The calculation reports alternative correlations and the precision a new measurement would need. Over a [common family of calibration and theory correlations](joint-electroweak.md#5-can-the-missing-correlations-reverse-the-w-comparison), the angle can add at most 0.04870 to twice the log likelihood ratio for de Vries against the SM. The W pole alone contributes −0.98208.
 
 ## W/Z pole comparison in two editions
 

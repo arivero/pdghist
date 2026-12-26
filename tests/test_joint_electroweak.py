@@ -76,3 +76,36 @@ def test_conditional_separation_and_likelihood():
     assert centers == pytest.approx([231436.2995,231522.3242], abs=.001)
     assert all(1.51 < abs(centers[0]-centers[1])/f < 1.56 for f in floors)
     assert math.isfinite(angle)
+
+
+def test_common_correlation_envelope():
+    import angle_envelope as env
+    rows = ew.read_rows()
+    models = [env.coefficients(rows, k) for k in ('SM', 'dV')]
+    # Recover the disjoint-pair calculation for two simultaneous shifts.
+    for z, pairs in [
+        ((0, 0, 0, 0), ()),
+        ((0, .3, 0, -.7), [('angle', 'mz', .3), ('missing_w', 'missing_s', -.7)]),
+        ((0, 0, -.8, 1), [('angle', 'gz', -.8), ('missing_w', 'missing_s', 1)]),
+    ]:
+        assert env.gain(models, z) == pytest.approx(ew.compare(rows, pairs=pairs)[1])
+    with pytest.raises(ValueError):
+        env.gain(models, (.8, .8, 0, 0))
+    assert env.gain(models, (-.38358, -.92340, .0138, -1)) > .04869
+    assert env.gain(models, (.95554535, -.29469730, .00930424, -1)) < -37.3939
+    assert env.certify(models, '.04870') > 0
+    assert env.certify(models[::-1], '37.3941') > 0
+
+
+def test_pole_calibration_direction():
+    import angle_envelope as env
+    rows = ew.read_rows()
+    for model in ('SM', 'dV'):
+        r, jac = ew.sensitivities(rows, model)
+        m = env.coefficients(rows, model)
+        # One W mass correlation projects onto the pole direction.
+        c = .6*jac['mw'][0]/math.hypot(jac['mw'][0], jac['gw'][0])
+        g, h = env.conditional(m, (c, 0, 0, 0))
+        a, b, d = ew.covariance(jac, [('angle', 'mw', .6)])
+        assert g == pytest.approx(r[1]-b*r[0]/a)
+        assert h == pytest.approx(d-b*b/a)
