@@ -161,3 +161,9 @@ def test_site_renders_with_and_without_diagnostics(flag):
                          capture_output=True, text=True, timeout=60)
     assert res.returncode == 0, res.stdout + res.stderr
     assert "cards=" in res.stdout
+
+
+@pytest.mark.parametrize("value", [math.nan, math.inf, -math.inf])
+def test_site_rejects_nonfinite_reading_before_overwriting_output(value):
+    with pytest.raises(ValueError, match=r"root\.series\[1\]\.value"):
+        bs.ensure_json_safe({"series": [None, {"value": value}]})

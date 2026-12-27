@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-16 23:14:41",
+ "generated": "2026-12-27 05:37:51",
  "about": "History of PDG values for fundamental Standard Model parameters. x = PDG edition year, y = value with errors.",
  "sources": {
   "pdg_database": "PDG pdgall SQLite database (all editions)",
