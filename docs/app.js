@@ -26,7 +26,7 @@ const ANNOTATIONS = {
       color: "#bf3989" },
   ],
   b_quark_mass: [
-    { value: 4.1845, label: "√mb = √3·√ms + √mc → 4.1845 GeV",
+    { value: 4.1845, label: "√mb = 3·√ms + √mc → 4.1845 GeV (2025 inputs)",
       color: "#bf3989" },
   ],
 };

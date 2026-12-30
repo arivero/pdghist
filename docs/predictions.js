@@ -183,6 +183,49 @@ function downQuarkSeries(quantities) {
   return out.sort((a, b) => a.year - b.year);
 }
 
+// Square-root sum rule, Eq. (10) of the PLB paper: √m_b = 3·√m_s + √m_c.
+// For each edition that lists the three masses, the m_b that the rule gives
+// from the same-edition m_s and m_c (GeV), with the first-order standard
+// deviation for independent inputs.
+function sqrtSumRuleSeries(quantities) {
+  const maps = {};
+  for (const k of ["s_quark_mass", "c_quark_mass", "b_quark_mass"]) {
+    const q = quantities.find(qu => qu.key === k);
+    if (!q) return [];
+    maps[k] = bestMassPerYear(q);
+  }
+  const years = Object.keys(maps.b_quark_mass).map(Number).sort((a, b) => a - b);
+  const out = [];
+  for (const y of years) {
+    const s = maps.s_quark_mass[y], c = maps.c_quark_mass[y];
+    const b = maps.b_quark_mass[y];
+    if (!s || !c || s.v <= 0 || c.v <= 0) continue;
+    const root = 3 * Math.sqrt(s.v) + Math.sqrt(c.v);
+    const sigma = root * Math.hypot(3 * s.e / Math.sqrt(s.v),
+                                    c.e / Math.sqrt(c.v));
+    out.push({ year: y, predicted: root * root, sigma,
+      listed: b.v, listedError: b.e });
+  }
+  return out;
+}
+
+function renderSqrtSumRule(quantities) {
+  const span = document.getElementById("sqrt-sum-rule");
+  const series = sqrtSumRuleSeries(quantities);
+  const last = series[series.length - 1];
+  if (!span || !last) return;
+  const mev = v => (v * 1000).toFixed(0);
+  const signed = (v, digits) => (v > 0 ? "+" : "") + v.toFixed(digits);
+  const dev = (last.predicted - last.listed) / last.listed * 100;
+  const pull = (last.predicted - last.listed) /
+    Math.hypot(last.sigma, last.listedError);
+  span.textContent =
+    `With the ${last.year} listings of m_s and m_c it gives ` +
+    `${mev(last.predicted)} ± ${mev(last.sigma)} MeV against the listed ` +
+    `${mev(last.listed)} ± ${mev(last.listedError)} MeV ` +
+    `(${signed(dev, 2)}%, ${signed(pull, 1)}σ with independent errors).`;
+}
+
 function tupleSeries(tuple, quantities) {
   if (tuple.commonScale) return downQuarkSeries(quantities);
   // collect every quantity_key that any part references
@@ -501,6 +544,7 @@ fetch("data.json", { cache: "no-store" })
   .then(r => r.json())
   .then(data => {
     renderKoideTable(TUPLES, data.quantities);
+    renderSqrtSumRule(data.quantities);
     renderKoidePlots(TUPLES, data.quantities);
     const lightHistory = downQuarkSeries(data.quantities).map(p =>
       ({ year: p.year, K: p.ratio, sigma: p.ratioError }));
