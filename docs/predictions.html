@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>pdghist &mdash; Theoretical predictions</title>
-<link rel="stylesheet" href="style.css?v=2026-05-15c">
+<link rel="stylesheet" href="style.css?v=2026-12-31">
 </head>
 <body>
 <header>
@@ -24,7 +24,8 @@
 
 <section class="category">
   <h2>Koide tuples</h2>
-  <p class="tagline">The original Koide formula
+  <p class="tagline">For signed square roots <code>qᵢ = ±√mᵢ</code>, define
+  <code>K(q) = Σqᵢ² / (Σqᵢ)²</code>. The original Koide formula
   <code>K = (m₁+m₂+m₃) / (√m₁+√m₂+√m₃)² = 2/3</code> for charged leptons
   inspires a whole family of triplet sum rules. Some require taking the
   <em>negative</em> square root for one of the masses (those entries are
@@ -32,6 +33,9 @@
   <code>K⁻¹ = (1/m₁+1/m₂+1/m₃)/(1/√m₁+1/√m₂+1/√m₃)² = 2/3</code>.
   Source: <a href="https://a.rivero.nom.es/research/plb.pdf">Rivero, Phys.
   Lett. B 877 (2026) 140510</a>.</p>
+  <p class="tagline"><a href="#koide-chain">Reconstruct C₋ and C₊ and predict the top</a>
+  · <a href="#inverse-down">Inverse down-quark test</a>
+  · <a href="#koide-plots">Historical K curves</a></p>
 
   <table class="pred-table">
     <thead><tr>
@@ -46,11 +50,147 @@
     <tbody id="koide-tbody"></tbody>
   </table>
 
-  <p class="tagline">Square-root sum rule (Eq. 10 of the paper):
-  <code>√m_b = √3·√m_s + √m_c</code> &rarr; predicts
-  <strong>m_b = 4184.5 MeV</strong> (PDG 2026: 4186 &plusmn; 6 MeV, match
-  to 0.04%). Drawn as a pink dashed line on the b-quark mass card on the
-  main page.</p>
+  <section id="koide-chain" aria-labelledby="chain-title">
+    <h3 id="chain-title">Two reconstructions of C and a withheld top</h3>
+    <p>Write s, c, b and t for masses. Impose K = 2/3 twice, keeping the smaller
+    positive charge √C in each equation. The strange sign distinguishes the first tuple.</p>
+    <div class="chain-formulas">
+      <code>K(−√s, √C₋, √b) = 2/3</code>
+      <code>K(√t, √b, √C₊) = 2/3</code>
+      <code>√t* = √s + 4(√b + √C₋)</code>
+    </div>
+    <p>Withhold t and solve the first equation using only s and b. In the quadratic
+    for the remaining charge with √b and √C₋ fixed, the roots are −√s and √t*.
+    The measured top enters only when reconstructing C₊ or checking t*.
+    These are retrospective tests. The top was already known.</p>
+    <ul class="chain-dates">
+      <li><strong>21 November 2011</strong> · <a href="https://arxiv.org/pdf/1111.7232#page=3">Rivero’s signed seed</a>
+      joins (−√s, √c, √b) to the positive heavy tuple through c. The original descent
+      used t and b. The separate lepton-seeded ascent used different inputs.</li>
+      <li><strong>June 2026</strong> · The original
+      <a href="https://arxiv.org/pdf/2606.10060#page=3">Eq. (10)</a> gives
+      <code>√b = 3√s + √c</code>. Its 2025 inputs give 4184.5 MeV,
+      the fixed pink line on the bottom card. The 2026 inputs give 4172.3 MeV.</li>
+      <li><strong>31 December 2026</strong> · The comparison added here tests
+      <code>C = c + s</code> in both tuples. Use √(c + s) as one charge.
+      The original curves above and below retain c.</li>
+    </ul>
+
+    <h4>Listed thresholds and top determinations</h4>
+    <p>Each row uses the printed PDG summary for that edition. Today s is at 2 GeV,
+    c at m<sub>c</sub> and b at m<sub>b</sub>, all in MS-bar.
+    <a href="#convention-tbody">Earlier conventions vary.</a>
+    Direct means event reconstruction. Pole and running masses come from cross sections.
+    Switching columns changes the comparison without converting the prediction.</p>
+    <div class="chain-controls">
+      <label>Top comparison
+        <select id="chain-top">
+          <option value="direct">Direct · event kinematics</option>
+          <option value="pole">Pole · cross section</option>
+          <option value="running">Running · MS-bar at mₜ</option>
+        </select>
+      </label>
+      <label>Uncertainty
+        <select id="chain-error">
+          <option value="sigma">1σ · independent inputs</option>
+          <option value="ninety">90% · Gaussian model</option>
+          <option value="envelope">σ range · unknown correlations</option>
+          <option value="box">Printed input ranges</option>
+        </select>
+      </label>
+      <label>Chart period
+        <select id="chain-period">
+          <option value="8">Latest 8 editions</option>
+          <option value="0">All editions</option>
+        </select>
+      </label>
+    </div>
+    <p id="chain-summary" aria-live="polite"></p>
+    <div class="grid">
+      <div class="card">
+        <h3>Differences from c + s</h3>
+        <div class="meta"><span class="chain-blue">● Δ₋ = C₋ − (c + s)</span>
+          &nbsp; <span class="chain-rust">◆ Δ₊ = C₊ − (c + s)</span></div>
+        <div id="chain-deltas"></div>
+      </div>
+      <div class="card">
+        <h3>Predicted minus measured top</h3>
+        <div class="meta"><span class="chain-blue">● t* − t</span> &nbsp; Zero indicates agreement</div>
+        <div id="chain-tops"></div>
+      </div>
+    </div>
+    <p id="chain-method" class="hint"></p>
+    <div class="chain-scroll" tabindex="0" role="region" aria-label="All listed editions">
+      <table class="pred-table">
+        <thead><tr><th>Edition</th><th>c + s<br>MeV</th><th>C₋<br>MeV</th><th>Δ₋<br>MeV</th>
+          <th>C₊<br>MeV</th><th>Δ₊<br>MeV</th><th>t*<br>GeV</th><th id="chain-top-label">t<br>GeV</th>
+          <th>t* − t<br>GeV</th></tr></thead>
+        <tbody id="chain-rows"></tbody>
+      </table>
+    </div>
+    <p class="hint">A dash marks an unavailable comparison, including the 1994 direct limit.
+    Through 2005, mass ranges give midpoint illustrations and brackets spanning the
+    input ranges. A † marks a range partly outside the real signed branch.
+    Repeated editions can share measurements.</p>
+    <p id="chain-shared"></p>
+
+    <h4>Common QCD ratios</h4>
+    <p>Set s = 1. Use the same edition’s
+    <a href="https://pdg.lbl.gov/2026/listings/rpp2026-list-c-quark.pdf#page=5">c/s</a>
+    and <a href="https://pdg.lbl.gov/2026/listings/rpp2026-list-b-quark.pdf#page=5">b/s</a>
+    in a common QCD scheme. For 2016–18, obtain b/s by multiplying b/c and c/s.
+    The shared c/s then enters both sides. The predicted ratio t*/s has no
+    measured counterpart in these four-flavour inputs, so C₊ is unavailable.</p>
+    <div class="chain-scroll" tabindex="0" role="region" aria-label="Common QCD ratios by edition">
+      <table class="pred-table">
+        <thead><tr><th>Source</th><th>Bottom input</th><th>(c + s)/s</th><th>C₋/s</th>
+          <th>Δ₋/s</th><th>t*/s</th></tr></thead>
+        <tbody id="chain-qcd"></tbody>
+      </table>
+    </div>
+    <p class="hint">QCD rows show 1σ. The PDG rows use independent ratio inputs.
+    The separate lattice comparison uses the joint (b/c, s/c) correlation in
+    <a href="https://arxiv.org/pdf/1802.04248#page=29">Bazavov et al., Table IV</a>.</p>
+
+    <h4>Full Standard Model at the Z mass</h4>
+    <p><a href="https://arxiv.org/pdf/2009.04851#page=10">Huang &amp; Zhou, Table 2</a>
+    give six-flavour running masses y<sub>f</sub> × 246 GeV / √2 at μ = M<sub>Z</sub>.
+    Here t is the running top at that same scale.
+    Matching used a measured top, so this row tests consistency only.
+    Errors use the <a href="https://arxiv.org/pdf/2009.04851#page=20">Table 8 correlations</a>.</p>
+    <div class="chain-scroll" tabindex="0" role="region" aria-label="Full Standard Model at the Z mass">
+      <table class="pred-table">
+        <thead><tr><th>c + s<br>MeV</th><th>C₋<br>MeV</th><th>Δ₋<br>MeV</th>
+          <th>C₊<br>MeV</th><th>Δ₊<br>MeV</th><th>t*<br>GeV</th><th>t(M<sub>Z</sub>)<br>GeV</th>
+          <th>t* − t<br>GeV</th></tr></thead>
+        <tbody id="chain-sm"></tbody>
+      </table>
+    </div>
+    <details id="chain-covariance">
+      <summary>Missing covariances and uncertainty assumptions</summary>
+      <p>The <a href="https://pdg.lbl.gov/2026/reviews/rpp2026-rev-quark-masses.pdf#page=4">PDG quark-mass review</a>
+      describes the 90% intervals. For 2024–26, divide printed s, c, b and c/s
+      half-widths by 1.64485 for Gaussian standard errors. The top determinations and
+      b/s retain their stated errors. The older unlabelled errors are treated as nominal.
+      Each residual uses the gradient of the entire expression.</p>
+      <table class="pred-table">
+        <thead><tr><th>Inputs</th><th>Missing information</th><th>Treatment</th></tr></thead>
+        <tbody>
+          <tr><td>Listed s, c, b</td><td>Cov(s,c), Cov(s,b), Cov(c,b) of the final evaluations</td>
+            <td>Shared variables retained. Vary unknown correlations for each observable.</td></tr>
+          <tr><td>Top determinations</td><td>Each t with s, c, b and with the other top extractions</td>
+            <td>One t at a time. No combined top or significance.</td></tr>
+          <tr><td>PDG QCD ratios</td><td>c/s with b/s or b/c, including shared lattice ensembles</td>
+            <td>Independent reference and σ bounds. The single lattice matrix applies only to its own inputs.</td></tr>
+          <tr><td>Across editions and scales</td><td>Reuse of measurements, matching and running errors across sources</td>
+            <td>No pooled fit or count of independent successes. Full SM covariance applies at M<sub>Z</sub> only.</td></tr>
+        </tbody>
+      </table>
+      <a href="https://github.com/arivero/pdghist/blob/master/koide-chain.md">Derivation, input register and numerical checks</a>
+    </details>
+  </section>
+
+  <h3 id="inverse-down">Inverse down-quark test</h3>
 
   <p class="tagline">The common-scale row combines each edition’s MS-bar light masses at
   2 GeV with its dimensionless QCD ratio <i>m</i><sub>b</sub>/<i>m</i><sub>s</sub>
@@ -217,6 +357,8 @@
   manuscript</a>.</p>
 </footer>
 
-<script src="predictions.js?v=2026-12-16"></script>
+<script src="koide-chain.js?v=2026-12-31"></script>
+<script src="koide-view.js?v=2026-12-31"></script>
+<script src="predictions.js?v=2026-12-31"></script>
 </body>
 </html>

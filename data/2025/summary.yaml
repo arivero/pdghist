@@ -10,6 +10,7 @@ quantities:
     unit: MeV
     value_text: 4.70+-0.07
     value_type: V
+    confidence_level: 90.0
   u_quark_mass:
     value: 2.16
     error_positive: 0.07
@@ -17,6 +18,7 @@ quantities:
     unit: MeV
     value_text: 2.16+-0.07
     value_type: V
+    confidence_level: 90.0
   s_quark_mass:
     value: 93.5
     error_positive: 0.8
@@ -24,6 +26,7 @@ quantities:
     unit: MeV
     value_text: 93.5+-0.8
     value_type: V
+    confidence_level: 90.0
   c_quark_mass:
     value: 1.273
     error_positive: 0.0046
@@ -31,6 +34,7 @@ quantities:
     unit: GeV
     value_text: 1.2730+-0.0046
     value_type: V
+    confidence_level: 90.0
   b_quark_mass:
     value: 4.183
     error_positive: 0.007
@@ -38,6 +42,7 @@ quantities:
     unit: GeV
     value_text: 4.183+-0.007
     value_type: V
+    confidence_level: 90.0
   t_quark_mass:
     value: 172.5590883453979
     error_positive: 0.3040826988999338
@@ -52,6 +57,7 @@ quantities:
     unit: ''
     value_text: 0.462+-0.020
     value_type: V
+    confidence_level: 90.0
   s_over_d:
     value: 19.5
     error_positive: 2.5
@@ -67,6 +73,7 @@ quantities:
     unit: ''
     value_text: 27.33+0.18-0.14
     value_type: V
+    confidence_level: 90.0
   b_over_s:
     value: 53.87683811928053
     error_positive: 0.1172418913691991

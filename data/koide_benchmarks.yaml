@@ -1,0 +1,28 @@
+# Fixed literature comparisons, separate from the PDG edition series.
+# Order of both axes of each correlation matrix follows the input list.
+lattice:
+  label: Bazavov et al. (2018), Table IV
+  source: https://arxiv.org/pdf/1802.04248#page=29
+  # Four-flavour QCD. Use the joint basis instead of three redundant ratios.
+  inputs:
+    - {key: bc, value: 4.578, sigma: 0.008}
+    - {key: sc, value: 0.08487, sigma: 0.00018}
+  correlation:
+    - [1, 0.45502225]
+    - [0.45502225, 1]
+sm:
+  label: Huang & Zhou (2021), Tables 2 and 8
+  source: https://arxiv.org/pdf/2009.04851#page=10
+  covariance_source: https://arxiv.org/pdf/2009.04851#page=20
+  # Full SM at M_Z, six quarks. y_f x 246 GeV / sqrt(2), converted to MeV.
+  # Matching takes a measured top as input. Use only as a consistency test.
+  inputs:
+    - {key: s, value: 53.16, sigma: 4.61}
+    - {key: c, value: 620, sigma: 17}
+    - {key: b, value: 2839, sigma: 26}
+    - {key: t, value: 168260, sigma: 750}
+  correlation:
+    - [1, 0.073, 0.074, 0.004]
+    - [0.073, 1, 0.37, 0.024]
+    - [0.074, 0.37, 1, 0.019]
+    - [0.004, 0.024, 0.019, 1]

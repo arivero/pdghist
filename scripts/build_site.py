@@ -412,6 +412,8 @@ def build(cov_config=None):
                 "value_type": e.get("value_type"),
                 "limit_type": e.get("limit_type"),
             })
+            if e.get("confidence_level") is not None:
+                db_series[-1]["confidence_level"] = e["confidence_level"]
 
         mw_series = []
         if key in MASS_WIDTH_MAP:
@@ -624,6 +626,8 @@ def build(cov_config=None):
         "covariance_models": MODEL_TEXT,
         "quark_mass_conventions": load_yaml(
             os.path.join(DATA, "quark_mass_conventions.yaml"))["editions"],
+        "koide_supplement": load_yaml(os.path.join(DATA, "koide_supplement.yaml"))["inputs"],
+        "koide_benchmarks": load_yaml(os.path.join(DATA, "koide_benchmarks.yaml")),
         "categories": sorted({q["category"] for q in quantities}),
         "quantities": quantities,
     }

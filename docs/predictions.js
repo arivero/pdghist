@@ -36,8 +36,8 @@ const TUPLES = [
             { mass: "b_quark_mass", sign: +1 }],
     inverse: false,
     note: "Rivero's 'new tuple'; uses the negative square root of m_s",
-    predicted: { year: 2007,
-      ref: "Rivero, Physics Forums posts (approximate)" } },
+    predicted: { year: 2011,
+      ref: "Rivero, arXiv:1111.7232, §2 (21 November 2011)" } },
   { name: "(c, s, u)",
     parts: [{ mass: "c_quark_mass", sign: +1 },
             { mass: "s_quark_mass", sign: +1 },
@@ -376,7 +376,7 @@ function renderKoideTable(tuples, quantities) {
       `<td class="num">${last ? last.K.toFixed(6) + uncertainty : "—"}</td>` +
       `<td class="num">${devStr}</td>` +
       `<td>${yr}</td>` +
-      `<td><span title="${ref}">${t.note}</span></td>`;
+      `<td><span title="${escapeAttr(ref)}">${t.note}</span></td>`;
     tbody.appendChild(tr);
   }
 }
@@ -509,6 +509,7 @@ fetch("data.json", { cache: "no-store" })
     }, lightHistory));
     renderConventionTable(data.quark_mass_conventions);
     renderCasimirTable(data.quantities);
+    renderKoideChain(data);
   })
   .catch(err => {
     document.body.insertAdjacentHTML("beforeend",

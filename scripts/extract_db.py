@@ -5,6 +5,7 @@ all-editions SQLite database into per-edition YAML files.
 Input : data/_sqlite/pdgall-*.sqlite   (PDG "pdgall" database, all editions)
 Output: data/<year>/summary.yaml       (one PDG edition per directory)
         data/quantities.yaml           (catalogue of tracked quantities)
+        data/koide_supplement.yaml     (additional printed prediction inputs)
 
 The PDG database is binary and not committed; the YAML it produces is the
 traceable, diff-able source kept in the repo. Re-run after dropping a new
@@ -61,6 +62,39 @@ QUANTITIES = [
 
 # preference order when one edition has several summary-table rows
 VALUE_TYPE_RANK = {"V": 0, "FC": 1, "AC": 2, "DR": 3, "E": 4}
+
+
+# The running and pole determinations are alternatives to the direct top,
+# never extra points in its history. Q007TP2 has a different meaning before
+# the 2012 Summary Table first labels the MS-bar cross-section determination.
+PREDICTION_INPUTS = {
+    "running": ("Q007TP2", 2012, "GeV"),
+    "pole": ("Q007TP4", 2014, "GeV"),
+    "c_over_s": ("Q004MSR", 2013, ""),
+    "b_over_c": ("Q004MBR", 2016, ""),
+}
+
+
+def koide_supplement(con, db_version):
+    """Keep printed values and CLs outside the historical curve catalogue."""
+    doc = {"source_file": db_version, "inputs": {}}
+    for key, (pdgid, first, unit) in PREDICTION_INPUTS.items():
+        rows = con.execute(
+            "SELECT edition, value_text, unit_text, confidence_level, limit_type "
+            "FROM pdgdata WHERE pdgid = ? AND edition >= ? "
+            "AND in_summary_table = 1 ORDER BY edition", (pdgid, str(first)))
+        editions = {}
+        for year, text, units, cl, limit in rows:
+            if limit or not text:
+                continue
+            if int(year) in editions or norm_unit(units) != unit:
+                raise ValueError(f"Check summary row for {pdgid}/{year}")
+            entry = {"value_text": text}
+            if cl is not None:
+                entry["confidence_level"] = cl
+            editions[int(year)] = entry
+        doc["inputs"][key] = {"pdgid": pdgid, "unit": unit, "editions": editions}
+    return doc
 
 
 def parse_value_text(t):
@@ -123,7 +157,7 @@ def main():
         pdgids = [pdgid] if isinstance(pdgid, str) else list(pdgid)
         placeholders = ",".join("?" * len(pdgids))
         rows = con.execute(
-            f"SELECT pdgid, edition, value_type, limit_type, value, value_text, "
+            f"SELECT pdgid, edition, value_type, limit_type, confidence_level, value, value_text, "
             f"error_positive, error_negative, unit_text "
             f"FROM pdgdata WHERE pdgid IN ({placeholders}) "
             f"AND in_summary_table = 1 ORDER BY edition", pdgids).fetchall()
@@ -156,6 +190,8 @@ def main():
             }
             if r["limit_type"]:
                 entry["limit_type"] = r["limit_type"]
+            if r["confidence_level"] is not None:
+                entry["confidence_level"] = r["confidence_level"]
             best[r["edition"]] = (sort_key, entry)
 
         valid_years = []
@@ -194,6 +230,9 @@ def main():
             "source_file": db_version,
             "quantities": catalogue,
         }, fh, sort_keys=False, allow_unicode=True)
+
+    with open(os.path.join(DATA, "koide_supplement.yaml"), "w") as fh:
+        yaml.safe_dump(koide_supplement(con, db_version), fh, sort_keys=False)
 
     con.close()
     print(f"db: {db_version}")

@@ -51,6 +51,7 @@ quantities:
     value_text: '>131'
     value_type: L
     limit_type: L
+    confidence_level: 95.0
   u_over_d:
     value: 0.475
     error_positive: 0.22499999999999998

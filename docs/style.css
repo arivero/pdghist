@@ -161,3 +161,44 @@ footer code { color: var(--accent2); }
   vertical-align: top; }
 .diagnostics tr.mode-nested td, .diagnostics tr.mode-known td { color: var(--fg); font-weight: 600; }
 @media print { .diagnostics table { max-height: none; overflow: visible; } }
+
+/* Paired Koide reconstructions on the predictions page. */
+#koide-chain { margin: 32px 0; }
+#koide-chain h4 { font-size: 1.05rem; margin: 24px 0 0; }
+#koide-chain p { max-width: 90ch; margin: 8px 0 12px; }
+.chain-dates { font-size: 0.94rem; padding-left: 1.3rem; max-width: 90ch; }
+.chain-dates li { margin: 6px 0; }
+.chain-formulas, .chain-controls {
+  display: flex; flex-wrap: wrap; column-gap: 22px; row-gap: 8px;
+  padding: 12px 14px; background: var(--panel); border: 1px solid var(--border);
+  border-radius: 8px;
+}
+.chain-formulas code { font-size: 0.94rem; }
+.chain-controls label { display: grid; gap: 3px; font-size: 0.85rem; font-weight: 600; }
+.chain-controls select {
+  max-width: 100%; padding: 6px; border: 1px solid #8c959f;
+  border-radius: 5px; background: var(--panel); color: var(--fg); font-size: 0.9rem;
+}
+#chain-summary { font-weight: 600; font-variant-numeric: tabular-nums; }
+.chain-blue { color: var(--accent); }
+.chain-rust { color: var(--accent2); }
+.chain-scroll { overflow: auto; max-height: 22rem; border: 1px solid var(--border); border-radius: 8px; }
+.chain-scroll .pred-table { margin: 0; border: none; overflow: visible; font-size: 0.84rem; }
+.chain-scroll th, .chain-scroll td { white-space: nowrap; padding: 7px 9px; }
+.chain-scroll thead th { position: sticky; top: 0; z-index: 1; }
+.chain-scroll tbody th { position: sticky; left: 0; }
+.chain-scroll thead th:first-child { left: 0; z-index: 2; }
+.chain-scroll small { display: block; font-size: 0.74rem; color: var(--muted); white-space: normal; }
+#chain-covariance { margin: 16px 0; }
+#chain-covariance summary { cursor: pointer; font-weight: 600; color: var(--accent); }
+@media (max-width: 720px) {
+  .category .grid { grid-template-columns: minmax(0, 1fr); }
+  .category > .pred-table, #chain-covariance .pred-table { display: block; overflow: auto; }
+  #koide-chain .card { padding: 10px 6px; }
+  .chain-controls label { width: 100%; min-width: 0; }
+}
+@media print {
+  .chain-scroll { max-height: none; overflow: visible; }
+  .chain-scroll th, .chain-scroll td { padding: 3px; }
+  .chain-scroll .pred-table, .chain-scroll small { font-size: 7pt; }
+}

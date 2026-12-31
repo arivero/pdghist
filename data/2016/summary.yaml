@@ -132,6 +132,7 @@ quantities:
     value_text: < 1.7
     value_type: L
     limit_type: U
+    confidence_level: 95.0
   sin2_theta_12:
     value: 0.304
     error_positive: 0.014

@@ -27,6 +27,11 @@ sanity cross-check:
   Standard Model mass on a single logarithmic axis; the line is the PDG value
   and the shaded band is its uncertainty.
 - **Per-quantity plots** — one card per quantity, grouped by category.
+- **[Koide predictions](https://arivero.github.io/pdghist/predictions.html#koide-chain)** —
+  reconstruct $C_-$ and $C_+$ by edition and compare each with $c+s$.
+  Predict the top from $s,b$ alone, then select a direct, pole or running
+  measurement. The [calculation note](koide-chain.md) gives the dates, branches,
+  90% intervals, missing covariances and separate QCD and full SM comparisons.
 - **Vertical zoom** — modern error bars are tiny next to the huge 1980s ones,
   so on the full-range axis they collapse to nothing. Append `?recent=N` to the
   URL (or use the zoom bar) to show only the last `N` editions of every plot;
@@ -54,6 +59,8 @@ data/
   history_covariance.yaml  edition inputs, covariance modes and W-Z covariance for the history diagnostics
   decay_inputs/        2025 and 2026 decay and mass-response inputs, their diff and later updates
   quark_mass_conventions.yaml  scale and scheme of the d, s, b masses in each edition, quoted from its quark Summary Table
+  koide_supplement.yaml  printed running and pole tops, c/s and b/c from pdgall
+  koide_benchmarks.yaml  fixed lattice QCD and full SM inputs and correlations
   <year>/
     summary.yaml       SM parameter values for that PDG edition  (from the database)
     masses.yaml        particle masses/widths parsed from that year's mass_width file
@@ -65,7 +72,7 @@ data/
 scripts/
   fetch.sh             download all raw PDG sources
   parse.py             mass_width files  -> data/<year>/masses.yaml
-  extract_db.py        pdgall SQLite     -> data/<year>/summary.yaml + quantities.yaml
+  extract_db.py        pdgall SQLite     -> data/<year>/summary.yaml + quantities.yaml + koide_supplement.yaml
   scrape_reviews.py    Electroweak review PDFs -> data/<year>/electroweak.yaml
   build_site.py        all YAML          -> docs/data.json
   joint_electroweak.py   W and leptonic angle with their shared inputs
@@ -73,7 +80,7 @@ scripts/
   lepton_weak_ratio.py lepton/electroweak ratios by edition and W-mass inversions
   decay_inputs.py      frozen baryon, meson and lepton inputs and B-violating limits by edition
 tests/                 pytest checks of the diagnostics + a node render smoke test
-docs/                  the GitHub Pages site (index.html, app.js, style.css, data.json)
+docs/                  the GitHub Pages site, including predictions.html and koide-chain.js
 ```
 
 **On sources and traceability.** Every raw *text* source is committed
